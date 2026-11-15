@@ -12,25 +12,13 @@ struct lse {
     /* M08 (otimizacao opcional): t_elem *fim; */
 };
 /* Stubs intencionalmente incompletos; testes devem falhar ate implementacao. */
-t_lse *lse_criar(void) {
-    t_lse *lista = malloc(sizeof(t_lse));
+t_lse *lse_criar(void) { return NULL; }
 
-    if (lista == NULL) {
-        return NULL;
-    }
+ /* TODO M02/.     M03 */
 
-    lista->inicio = NULL;
-    lista->tamanho = 0;
+int lse_tamanho(const t_lse *l) { (void)l; return -1; }
 
-    return lista;
-} /* TODO M02/.     M03 */
-
-int lse_tamanho(const t_lse *l) { 
-    if(l == NULL){
-        return 0;
-    }
-    return l-> tamanho;
-} /* TODO M03 */
+/* TODO M03 */
 void *lse_primeiro(const t_lse *l) { (void)l; return NULL; } /* TODO M03 */
 int lse_inserir_inicio(t_lse *l, void *c) { (void)l; (void)c; return 0; } /* TODO M04 */
 int lse_inserir_fim(t_lse *l, void *c) { (void)l; (void)c; return 0; } /* TODO M04 */
