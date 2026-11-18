@@ -96,7 +96,7 @@ void *lse_remover_inicio(t_lse *lista) {
     lista->inicio = prim->prox;
     void* carga = prim->carga;
     free(prim);
-
+    lista->tamanho--;
     return carga;
 } /* TODO M04 */
 void *lse_buscar(const t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; } /* TODO M04 */
