@@ -103,11 +103,12 @@ void *lse_buscar(const t_lse *l, const void *ch, t_comparador cmp) { (void)l; (v
 void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; } /* TODO M04 */
 int lse_inserir_ordenado(t_lse *l, void *c, t_comparador cmp) { (void)l; (void)c; (void)cmp; return 0; } /* TODO M05 */
 void lse_destruir(t_lse* lista) { 
-    cam = lista->incio;
+    t_lem *cam = lista->inicio;
     while(cam!=NULL){
-        prox = cam -> prox;
+        t_elem *prox = cam -> prox;
         destruir_carga(cam->carga);
         free(cam);
         cam = prox;
     }
+    free(lista);
 }
