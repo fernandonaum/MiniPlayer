@@ -7,6 +7,7 @@ typedef struct lse{
     int tamanho;
 } t_lse;
 typedef void(*t_lse_destruir_carga)(void*carga);
+typedef int(*t_lse_comparador)(void* chave, void* carga);
 typedef struct lse t_lse;
 typedef int (*t_comparador)(const void *carga, const void *chave);
 t_lse *lse_criar(void);

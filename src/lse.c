@@ -99,8 +99,46 @@ void *lse_remover_inicio(t_lse *lista) {
     lista->tamanho--;
     return carga;
 } /* TODO M04 */
-void *lse_buscar(const t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; } /* TODO M04 */
-void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; } /* TODO M04 */
+void *lse_buscar(const t_lse *lista, const void *ch, t_comparador cmp) { 
+    assert(lista!=NULL);
+    t_elem* cam = lista -> inicio;
+    while(cam!=NULL){
+        if (comparar(chave, cam->carga)==0){
+        //achei
+        return cam->carga;
+        }else{
+            cam = cam->prox;
+        }
+ } 
+ return NULL;
+ 
+}/* TODO M04 */
+void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) {
+    bool achou = false;
+    t_elem * cam = lista -> inicio;
+    t_elem * ant == NULL;
+    while(cam!=NULL)&&(!achou){
+        if(comparar(chave, cam->carga)==0){
+            achou = true;
+        }else{
+            cam = cam->prox;
+        }
+        void* carga = cam->carga;
+        free(cam);
+        return carga;
+    }
+    if(!achou){
+        return NULL;
+    }else{
+        if(lista->inicio == cam){
+            lista->inicio = cam->prox;
+        }else{
+            ant->prox = cam->prox;
+        }
+      
+    }
+    
+} /* TODO M04 */
 int lse_inserir_ordenado(t_lse *l, void *c, t_comparador cmp) { (void)l; (void)c; (void)cmp; return 0; } /* TODO M05 */
 void lse_destruir(t_lse* lista) { 
     t_lem *cam = lista->inicio;
