@@ -70,7 +70,23 @@ int lse_inserir_inicio(t_lse *lista, void*carga){
     lista->tamanho++;
     return 1;
 } /* TODO M04 */
-int lse_inserir_fim(t_lse *l, void *c) { (void)l; (void)c; return 0; } /* TODO M04 */
+int lse_inserir_fim(t_lse *lista, void *carga){
+    assert(lista!=NULL);
+    t_elem* novo = criar_elem_lse(carga);
+    if (novo==NULL)
+        return 0;
+    if (lista->inicio == NULL){
+        lista->inicio = novo;
+    }else{
+        t_elem* cam = lista->inicio;
+        while (cam->prox!=NULL){
+            cam = cam->prox;
+        }
+        cam->prox = novo;
+    }
+    lista->tamanho++;
+    return 1;
+}/* TODO M04 */
 void *lse_remover_inicio(t_lse *l) { (void)l; return NULL; } /* TODO M04 */
 void *lse_buscar(const t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; } /* TODO M04 */
 void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; } /* TODO M04 */
