@@ -1,14 +1,16 @@
 #ifndef LSE_H
 #define LSE_H
-/* Representacao opaca: t_elem e campos de t_lse ficam em lse.c. */
+/* t_elem e opaco; os campos de t_lse sao definidos neste cabecalho. */
 typedef struct elem t_elem;
 typedef struct lse{
     t_elem* inicio;
     int tamanho;
 } t_lse;
+typedef void (*t_lse_visitar)(void *carga);
+
+void lse_percorrer(const t_lse *lista, t_lse_visitar cb_visitar);
 typedef void(*t_lse_destruir_carga)(void*carga);
 typedef int(*t_lse_comparador)(void* chave, void* carga);
-typedef struct lse t_lse;
 typedef int (*t_comparador)(const void *carga, const void *chave);
 t_lse *lse_criar(void);
 int lse_tamanho(const t_lse *lista);

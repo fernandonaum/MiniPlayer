@@ -26,45 +26,140 @@ static void conferir(t_lse *l, int n) {
     lse_percorrer(l, verificar);
     assert(visitas == n);
 }
+
 static void teste_inserir_fim_e_buscar(void) {
     int a=10,b=20,c=30,ausente=99;
-    t_lse *l=lse_criar(); assert(l);
-    // implementar testes que comprovem inserção de elemento no final
+    t_lse *l=lse_criar();
+    assert(l);
 
-    // implementar testes que comprovem a bsuca por elementos presentes e ausentes;
+    assert(lse_inserir_fim(l,&a)==1);
+    assert(lse_inserir_fim(l,&b)==1);
+    assert(lse_inserir_fim(l,&c)==1);
+
+    esperados[0]=&a;
+    esperados[1]=&b;
+    esperados[2]=&c;
+    conferir(l,3);
+
+    assert(lse_buscar(l,&a,comparar_int)==&a);
+    assert(lse_buscar(l,&b,comparar_int)==&b);
+    assert(lse_buscar(l,&c,comparar_int)==&c);
+    assert(lse_buscar(l,&ausente,comparar_int)==NULL);
+
     lse_destruir(l,NULL);
 }
+
 static void teste_remover_cabeca_meio_cauda(void) {
     int a=10,b=20,c=30,d=40;
-    t_lse *l=lse_criar(); assert(l);
+    int ausente=99;
+
+    t_lse *l=lse_criar();
+    assert(l != NULL);
+
     assert(lse_inserir_fim(l,&a)==1);
     assert(lse_inserir_fim(l,&b)==1);
     assert(lse_inserir_fim(l,&c)==1);
     assert(lse_inserir_fim(l,&d)==1);
-    // remover do meio
-    assert(lse_remover(l,&b,comparar_int)==&b);
-    
-    // remover do fim
-    
-    // remover do inicio
 
-    lse_destruir(l,NULL);
-}
-static void teste_remover_inicio(void) {
-    int a=5,b=5,c=8,ausente=99;
-    t_lse *l=lse_criar(); assert(l);
-    assert(lse_remover_inicio(l)==NULL);
-    assert(lse_inserir_fim(l,&a)==1);
+    /* Remover do meio */
+    assert(lse_remover(l,&b,comparar_int)==&b);
+
+    esperados[0]=&a;
+    esperados[1]=&c;
+    esperados[2]=&d;
+    conferir(l,3);
+
+    /* Remover da cauda */
+    assert(lse_remover(l,&d,comparar_int)==&d);
+
+    esperados[0]=&a;
+    esperados[1]=&c;
+    conferir(l,2);
+
+    /* Remover da cabeca */
+    assert(lse_remover(l,&a,comparar_int)==&a);
+
+    esperados[0]=&c;
+    conferir(l,1);
+
+    /* Remover o unico elemento */
+    assert(lse_remover(l,&c,comparar_int)==&c);
+    conferir(l,0);
+
+    /* Remover elemento inexistente */
+    assert(lse_remover(l,&ausente,comparar_int)==NULL);
+
+    /* Testar duplicatas: remove somente a primeira */
+    assert(lse_inserir_fim(l,&b)==1);
     assert(lse_inserir_fim(l,&b)==1);
     assert(lse_inserir_fim(l,&c)==1);
 
-  // implementar testes remover do inicio de uma lista com elementos
-  
-  
+    assert(lse_remover(l,&b,comparar_int)==&b);
+
+    esperados[0]=&b;
+    esperados[1]=&c;
+    conferir(l,2);
+
+    assert(lse_remover(l,&b,comparar_int)==&b);
+    esperados[0]=&c;
+    conferir(l,1);
+
     lse_destruir(l,NULL);
 }
+
+static void teste_remover_inicio(void) {
+    int a = 5, b = 5, c = 8, ausente = 99;
+    t_lse *l = lse_criar();
+    assert(l);
+
+    /* Lista vazia */
+    assert(lse_remover_inicio(l) == NULL);
+    conferir(l, 0);
+
+    /* Inserir tres elementos */
+    assert(lse_inserir_fim(l, &a) == 1);
+    assert(lse_inserir_fim(l, &b) == 1);
+    assert(lse_inserir_fim(l, &c) == 1);
+
+    esperados[0] = &a;
+    esperados[1] = &b;
+    esperados[2] = &c;
+    conferir(l, 3);
+
+    /* Remover primeiro elemento */
+    assert(lse_remover_inicio(l) == &a);
+
+    esperados[0] = &b;
+    esperados[1] = &c;
+    conferir(l, 2);
+
+    assert(lse_buscar(l, &ausente, comparar_int) == NULL);
+
+    /* Remover segundo elemento */
+    assert(lse_remover_inicio(l) == &b);
+
+    esperados[0] = &c;
+    conferir(l, 1);
+
+    /* Remover ultimo elemento */
+    assert(lse_remover_inicio(l) == &c);
+    conferir(l, 0);
+
+    /* Testar remocao do unico elemento */
+    int unico = 99;
+    assert(lse_inserir_fim(l, &unico) == 1);
+
+    esperados[0] = &unico;
+    conferir(l, 1);
+
+    assert(lse_remover_inicio(l) == &unico);
+    conferir(l, 0);
+
+    lse_destruir(l, NULL);
+}
+
 static void teste_generico_musicas(void) {
-    t_musica a={11,"A"}, b={22,"B"};
+    musica_t a={11,"A"}, b={22,"B"};
     int chave=22;
     t_lse *l=lse_criar(); assert(l);
     assert(lse_inserir_fim(l,&a)==1);

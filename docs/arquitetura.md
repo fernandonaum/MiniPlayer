@@ -22,3 +22,16 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Quem é dono das cargas? Quem as cria. A lista guarda só o ponteiro e não copia a carga. `lse_destruir(lista, NULL)` libera apenas os nós.
 - Como tratar referências compartilhadas? A mesma música pode estar na biblioteca, no histórico e na fila, todas apontando para o mesmo objeto (sem cópia). A biblioteca é a dona: só ela libera a música. Histórico e fila guardam apenas referências e destroem a estrutura com `lse_destruir(lista, NULL)`, que libera os nós e não as cargas. Antes de liberar uma música da biblioteca, ela deve ser removida da fila e do histórico, para não deixar ponteiros soltos. Na M02 a lista é sempre vazia, então ainda não há referências compartilhadas; a regra fica registrada para as próximas missões.
 - Ponteiro `fim`: adiado (otimização opcional da M08).
+
+## M03
+- Representação interna: a estrutura `t_elem`, que representa os nós da lista, é definida em `src/lse.c` e permanece interna à implementação. A estrutura `t_lse` é definida em `include/lse.h`.
+- Percurso: `lse_percorrer` utiliza um callback para visitar cada carga na ordem dos nós.
+- Destruição: `lse_destruir` libera os nós e a lista. Quando um callback é fornecido, ele também pode liberar as cargas.
+- Inserção: `lse_inserir_inicio` adiciona um novo nó antes do primeiro elemento e atualiza o tamanho.
+
+## M04
+- Inserção no final: `lse_inserir_fim` percorre a lista até o último nó e adiciona o novo elemento. A operação tem custo O(n).
+- Busca: `lse_buscar` utiliza um callback comparador para localizar a primeira carga correspondente, sem modificar a lista.
+- Remoção: `lse_remover` remove somente a primeira ocorrência encontrada e reencadeia os nós.
+- Remoção do início: `lse_remover_inicio` atualiza o ponteiro `inicio`, libera o nó removido e decrementa o tamanho.
+- Gerenciamento de memória: as funções de remoção liberam somente os nós. A responsabilidade pela liberação das cargas permanece com quem as criou.

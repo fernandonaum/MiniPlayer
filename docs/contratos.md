@@ -51,3 +51,70 @@ Para **cada função**, preencher:
 - Quem aloca/libera a memória: a função libera a lista e os nós; as cargas são de quem as criou.
 - Invariantes preservadas: não se aplica (a lista deixa de existir).
 - Testes associados: `TESTE_INCREMENTAL_M02.c` (chamada final do teste).
+
+## M03
+
+### lse_inserir_inicio
+- Nome e assinatura: `int lse_inserir_inicio(t_lse *lista, void *carga)`
+- Pré-condições: lista válida; carga pode ser NULL.
+- Pós-condições: novo nó inserido no início; tamanho incrementado em 1.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se lista for NULL ou ocorrer falha de alocação.
+- Quem aloca/libera a memória: a função aloca o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: tamanho corresponde à quantidade de nós; último nó aponta para NULL.
+- Testes associados: `missoes/M03/test_m03.c` (`teste_encadeamento_e_percurso`).
+
+### lse_percorrer
+- Nome e assinatura: `void lse_percorrer(const t_lse *lista, t_lse_visitar cb_visitar)`
+- Pré-condições: nenhuma; a função aceita lista ou callback NULL.
+- Pós-condições: visita os elementos na ordem da lista. Se a lista ou o callback forem NULL, não realiza nenhuma operação.
+- Valor de retorno em sucesso/falha: não retorna valor; não faz nada se lista ou callback forem NULL.
+- Quem aloca/libera a memória: ninguém.
+- Invariantes preservadas: todas, pois não modifica a lista.
+- Testes associados: `missoes/M03/test_m03.c` (`teste_lista_vazia` e `teste_encadeamento_e_percurso`).
+
+### lse_destruir
+- Nome e assinatura: `void lse_destruir(t_lse *lista, void (*destruir_carga)(void *))`
+- Pré-condições: lista válida ou NULL; não utilizar a lista após a chamada.
+- Pós-condições: nós e lista liberados; callback chamado para cada carga quando fornecido.
+- Valor de retorno em sucesso/falha: não retorna valor.
+- Quem aloca/libera a memória: libera os nós e a lista; o callback pode liberar as cargas.
+- Invariantes preservadas: não se aplica após a destruição.
+- Testes associados: `missoes/M03/test_m03.c` (`teste_destruicao_com_callback`).
+
+## M04
+
+### lse_inserir_fim
+- Nome e assinatura: `int lse_inserir_fim(t_lse *lista, void *carga)`
+- Pré-condições: lista válida; carga pode ser NULL.
+- Pós-condições: novo nó inserido no final; tamanho incrementado em 1.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se lista for NULL ou ocorrer falha de alocação.
+- Quem aloca/libera a memória: a função aloca o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: tamanho corresponde à quantidade de nós; último nó aponta para NULL.
+- Testes associados: `missoes/M04/test_m04.c` (`teste_inserir_fim_e_buscar`).
+
+### lse_buscar
+- Nome e assinatura: `void *lse_buscar(const t_lse *lista, const void *chave, t_comparador comparar)`
+- Pré-condições: lista válida e comparador válido; se algum deles for NULL, a função retorna NULL.
+- Pós-condições: lista permanece inalterada.
+- Valor de retorno em sucesso/falha: carga da primeira correspondência; NULL se não encontrar ou se lista/comparador forem NULL.
+- Quem aloca/libera a memória: ninguém.
+- Invariantes preservadas: todas, pois só realiza leitura.
+- Testes associados: `missoes/M04/test_m04.c` (`teste_inserir_fim_e_buscar` e `teste_generico_musicas`).
+
+### lse_remover
+- Nome e assinatura: `void *lse_remover(t_lse *lista, const void *chave, t_comparador comparar)`
+- Pré-condições: lista válida e comparador válido; se algum deles for NULL, a função retorna NULL.
+- Pós-condições: primeira ocorrência removida; nós reencadeados; tamanho decrementado em 1.
+- Valor de retorno em sucesso/falha: carga removida; NULL se não encontrar ou se os argumentos forem inválidos.
+- Quem aloca/libera a memória: libera somente o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: tamanho corresponde à quantidade de nós; encadeamento permanece válido.
+- Testes associados: `missoes/M04/test_m04.c` (`teste_remover_cabeca_meio_cauda` e `teste_generico_musicas`).
+
+### lse_remover_inicio
+- Nome e assinatura: `void *lse_remover_inicio(t_lse *lista)`
+- Pré-condições: lista válida ou NULL.
+- Pós-condições: primeiro nó removido; tamanho decrementado em 1.
+- Valor de retorno em sucesso/falha: carga removida; NULL se lista estiver vazia ou for NULL.
+- Quem aloca/libera a memória: libera somente o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: tamanho corresponde à quantidade de nós; encadeamento permanece válido.
+- Testes associados: `missoes/M04/test_m04.c` (`teste_remover_inicio`).

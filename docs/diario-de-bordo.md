@@ -1,20 +1,39 @@
 # Diário de bordo
-## Missão M01 — 11/11
-- Integrantes e papéis:
-- Objetivo:
-- O que implementamos:
-- Decisão técnica e justificativa:
-- Problema encontrado e solução:
-- Evidências de testes:
-- Próxima ação:
 
-> Duplicar esta seção a cada missão e alternar os papéis na dupla.
+## Missão M01
+
+- Integrantes: Fernando Naum e Eduardo Guimarães.
+- Objetivo: implementar as funções de criação e destruição de músicas.
+- O que implementamos: `musica_criar` e `musica_destruir`.
+- Decisão técnica e justificativa: implementar as funções de criação e destruição da estrutura de música, garantindo que a memória alocada durante sua criação fosse liberada corretamente ao final de sua utilização.
+- Testes realizados: criação de música, conferência dos campos, argumentos nulos, textos maiores que os vetores e destruição de carga nula.
+- Resultado: todos os testes executados passaram.
+- Próxima ação: iniciar a implementação dos contratos da Lista Simplesmente Encadeada na M02.
 
 ## Missão M02 — 13/11
-- Integrantes e papéis: Fernando Naum: Implementação de testes, Eduardo Guimarães: Relatório dos resultados
-- Objetivo: instalar o pacote incremental da M02 sem sobrescrever arquivos e executar o teste de contrato de `lse_criar`, `lse_tamanho`, `lse_primeiro` e `lse_destruir`.
-- O que implementamos: Nenhuma função, conforme a orientação do professor; apenas executamos o teste e documentamos.
-- Decisão técnica e justificativa: executar o teste antes de qualquer alteração para registrar o estado inicial do projeto. Passamos a usar Git em um repositório compartilhado para a dupla trabalhar sobre a mesma versão.
-- Problema encontrado e solução:
-- Evidências de testes: comando `make -f missoes/M02/Makefile.incremental test_m02`. Saída: teste_lista_vazia: Assertion `l != NULL && "lse_criar deve retornar uma lista valida"' failed.. Detalhes em `docs/relatorio-testes.md`.
-- Próxima ação: M03, implementar a LSE: criação, tamanho, primeiro e destruição.
+- Integrantes e papéis: Fernando Naum: implementação e testes; Eduardo Guimarães: relatório dos resultados.
+- Objetivo: instalar o pacote incremental da M02 sem sobrescrever arquivos existentes e implementar os contratos iniciais da LSE.
+- O que implementamos: `lse_criar`, `lse_tamanho`, `lse_primeiro` e `lse_destruir`.
+- Decisão técnica e justificativa: preservar os arquivos originais do projeto e implementar as funções diretamente em `src/lse.c`. Utilizamos Git em um repositório compartilhado para manter o histórico e permitir que a dupla trabalhasse sobre a mesma versão.
+- Problema encontrado e solução: o teste inicial apresentou falha na criação da lista. Após analisar o contrato e os testes, implementamos as funções necessárias e corrigimos o tratamento de lista nula em `lse_tamanho`.
+- Evidências de testes: comando `make -f missoes/M02/Makefile.incremental test_m02`. Resultado final: `M02: teste de contrato passou`. Detalhes em `docs/relatorio-testes.md`.
+- Próxima ação: implementar inserção no início, percurso por callback e destruição com callback opcional na M03.
+
+## Missão M03
+- Integrantes e papéis: Fernando Naum e Eduardo Guimarães.
+- Objetivo: implementar a inserção no início, o percurso por callback e a destruição da lista com callback opcional.
+- O que implementamos: `lse_inserir_inicio`, `lse_percorrer` e `lse_destruir`.
+- Decisão técnica e justificativa: manter a estrutura interna `t_elem` em `src/lse.c` e utilizar callbacks para permitir o percurso dos elementos e a liberação opcional das cargas armazenadas.
+- Problema encontrado e solução: ajustamos as declarações e a utilização do callback de percurso, além de corrigir os testes incrementais da missão.
+- Evidências de testes: comando `make -f missoes/M03/Makefile.incremental test_m03`. Resultado: `M03: todos os testes passaram`.
+- Próxima ação: implementar inserção no final, busca e remoção de elementos na M04.
+
+## Missão M04
+- Integrantes e papéis: Fernando Naum e Eduardo Guimarães.
+- Objetivo: implementar operações de inserção no final, busca e remoção de elementos na Lista Simplesmente Encadeada.
+- O que implementamos: `lse_inserir_fim`, `lse_buscar`, `lse_remover` e `lse_remover_inicio`.
+- Decisão técnica e justificativa: utilizar callback comparador para permitir operações com diferentes tipos de carga. As funções de remoção liberam somente os nós, preservando a responsabilidade sobre as cargas armazenadas.
+- Problema encontrado e solução: corrigimos a lógica de remoção, o tratamento de listas vazias e os argumentos inválidos. Também ampliamos os testes para verificar remoções da cabeça, do meio, da cauda, de elemento único e de duplicatas.
+- Evidências de testes: comando `make -f missoes/M04/Makefile.incremental test_m04`. Resultado final: `M04: todos os testes passaram`. Foram verificados os cenários de lista vazia, remoção da cabeça, do meio, da cauda, de elemento único e de elementos duplicados.
+
+- Próxima ação: aguardar a M05.
