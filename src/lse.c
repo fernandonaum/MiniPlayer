@@ -1,7 +1,8 @@
-#include <lse.h>
+#include "lse.h"
 #include <stddef.h>
 #include <assert.h>
 #include <stdlib.h>
+#include <stdbool.h>
 /* Representacao interna: NAO mover para lse.h. */
 struct elem {
     void *carga;
@@ -178,7 +179,46 @@ void *lse_remover(t_lse *lista, const void *ch,
 
     return NULL;
 } /* TODO M04 */
-int lse_inserir_ordenado(t_lse *l, void *c, t_comparador cmp) { (void)l; (void)c; (void)cmp; return 0; } /* TODO M05 */
+
+int lse_inserir_ordenado(t_lse *lista, void *nova_carga, t_comparador comparador){
+    if (lista == NULL || comparador == NULL) {
+        return 0;                       /* argumento inválido: nada muda */
+    }
+    t_elem *novo = criar_elem_lse(nova_carga);
+    if (novo == NULL){
+        return 0;
+    }
+if(lista->inicio ==NULL){
+    lista->inicio = novo;
+    lista->tamanho = 1;
+    return 1;
+}
+    t_elem *ant = NULL;
+    t_elem *cam = lista->inicio;
+
+    bool nao_encontrou_posicao = true;
+    while ((cam != NULL) && (nao_encontrou_posicao)) {
+       void* carga  = cam->carga;
+       if(comparador(nova_carga, carga) >= 0){
+          ant = cam;
+          cam = cam->prox;
+       }else{
+        nao_encontrou_posicao = false;
+       }
+    }
+    if(ant == NULL){
+        novo->prox =lista->inicio;
+        lista->inicio = novo;
+
+    }else{
+        novo->prox = cam;
+        ant->prox = novo;
+    }
+    lista->tamanho++;
+    return 1;
+}
+     /* TODO M05 */
+
 void lse_destruir(t_lse *lista,
                   void (*destruir_carga)(void *)) {
     if (lista == NULL) {
