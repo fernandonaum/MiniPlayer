@@ -35,3 +35,10 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Remoção: `lse_remover` remove somente a primeira ocorrência encontrada e reencadeia os nós.
 - Remoção do início: `lse_remover_inicio` atualiza o ponteiro `inicio`, libera o nó removido e decrementa o tamanho.
 - Gerenciamento de memória: as funções de remoção liberam somente os nós. A responsabilidade pela liberação das cargas permanece com quem as criou.
+
+## M05
+- Inserção ordenada: `lse_inserir_ordenado` utiliza um callback comparador para localizar a posição correta do novo elemento, mantendo a lista ordenada.
+- Encadeamento: utiliza os ponteiros `ant` e `cam` para localizar a posição de inserção e realizar o encadeamento do novo nó.
+- Estabilidade: elementos com valores iguais são inseridos após os elementos equivalentes já existentes, preservando a ordem de chegada.
+- Complexidade: a operação tem custo O(n) no pior caso e espaço auxiliar O(1).
+- Gerenciamento de memória: a função aloca somente o novo nó. A responsabilidade pela liberação da carga permanece com quem a criou.

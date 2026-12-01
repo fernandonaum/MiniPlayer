@@ -36,4 +36,12 @@
 - Problema encontrado e solução: corrigimos a lógica de remoção, o tratamento de listas vazias e os argumentos inválidos. Também ampliamos os testes para verificar remoções da cabeça, do meio, da cauda, de elemento único e de duplicatas.
 - Evidências de testes: comando `make -f missoes/M04/Makefile.incremental test_m04`. Resultado final: `M04: todos os testes passaram`. Foram verificados os cenários de lista vazia, remoção da cabeça, do meio, da cauda, de elemento único e de elementos duplicados.
 
-- Próxima ação: aguardar a M05.
+## Missão M05
+- Integrantes e papéis: Fernando Naum: relatório dos resultados; Eduardo Guimarães: implementação e testes.
+- Objetivo: implementar a operação de inserção ordenada na Lista Simplesmente Encadeada.
+- O que implementamos: `lse_inserir_ordenado`.
+- Decisão técnica e justificativa: utilizar callback comparador para determinar a posição correta de inserção, permitindo operações com diferentes tipos de carga e preservando a ordem de chegada dos elementos com valores iguais.
+- Problema encontrado e solução: a inserção ordenada exige o tratamento de diferentes posições da lista. Utilizamos os ponteiros `ant` e `cam` para realizar o encadeamento correto dos nós nos casos de inserção em lista vazia, início, meio e fim.
+- Evidências de testes: comando `make -f missoes/M05/Makefile.incremental test_m05`. Resultado final: `M05: todos os testes passaram`. Foram verificados os cenários de inserção em lista vazia, início, meio, fim, elementos duplicados e argumentos inválidos. Os testes das missões M03 e M04 também passaram.
+
+- Próxima ação: aguardar a M06.

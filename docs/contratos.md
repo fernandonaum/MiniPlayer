@@ -118,3 +118,14 @@ Para **cada função**, preencher:
 - Quem aloca/libera a memória: libera somente o nó; a carga continua pertencendo a quem a criou.
 - Invariantes preservadas: tamanho corresponde à quantidade de nós; encadeamento permanece válido.
 - Testes associados: `missoes/M04/test_m04.c` (`teste_remover_inicio`).
+
+## M05
+
+### lse_inserir_ordenado
+- Nome e assinatura: `int lse_inserir_ordenado(t_lse *lista, void *carga, t_comparador comparar)`
+- Pré-condições: lista válida e comparador válido; a lista deve estar previamente ordenada pelo mesmo critério de comparação.
+- Pós-condições: novo nó inserido na posição correta; lista permanece ordenada; elementos iguais preservam a ordem de chegada; tamanho incrementado em 1.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se lista ou comparador forem NULL ou ocorrer falha de alocação.
+- Quem aloca/libera a memória: a função aloca o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: tamanho corresponde à quantidade de nós; encadeamento permanece válido; último nó aponta para NULL.
+- Testes associados: `missoes/M05/test_m05.c` (`teste_vazia_inicio_meio_fim`, `teste_duplicados_estaveis` e `teste_invalido_e_reinsercao`).

@@ -23,6 +23,11 @@
 | T19 | M01 | musica_criar | Artista NULL | Retornar NULL | Teste passou | Aprovado |
 | T20 | M01 | musica_criar | Título ou artista com 80 caracteres | Retornar NULL sem ultrapassar os vetores | Teste passou | Aprovado |
 | T21 | M01 | musica_destruir | Destruir carga NULL | Não provocar erro | Teste passou | Aprovado |
+| T22 | M05 | lse_inserir_ordenado | Lista vazia e inserção no início, meio e fim | Manter a lista ordenada e atualizar o tamanho | Teste passou | Aprovado |
+| T23 | M05 | lse_inserir_ordenado | Elementos duplicados | Preservar a ordem de chegada | Teste passou | Aprovado |
+| T24 | M05 | lse_inserir_ordenado | Lista nula e comparador nulo | Retornar 0 sem modificar a lista | Teste passou | Aprovado |
+| T25 | M05 | lse_inserir_ordenado | Reinserção da mesma carga | Permitir a inserção e atualizar o tamanho | Teste passou | Aprovado |
+| T26 | M05 | Carga genérica | Inserção ordenada de músicas por ID | Comparação utilizando callback | Teste passou | Aprovado |
 
 ## Casos-limite
 
@@ -36,12 +41,16 @@
 - Argumentos inválidos: verificados na M04, incluindo lista nula e comparador nulo.
 - Carga genérica: verificada na M03 e M04 com inteiros, strings e estrutura de música.
 - Falha de alocação: não simulada. As funções possuem verificações para tratar retorno NULL de malloc.
+- Inserção ordenada: verificada na M05 em lista vazia, início, meio e fim.
+- Estabilidade de elementos duplicados: verificada na M05.
+- Reinserção da mesma carga: verificada na M05.
+- Argumentos inválidos na inserção ordenada: verificados na M05, incluindo lista nula e comparador nulo.
 
 ## Memória
 
 Na M01, foram realizados testes de criação e destruição de músicas, incluindo argumentos nulos e textos maiores que a capacidade dos campos.
 
-Nas missões M02, M03 e M04, foram utilizados testes incrementais para verificar as funcionalidades da Lista Simplesmente Encadeada. Durante o desenvolvimento, foram identificados e corrigidos problemas nos testes e nas funções da lista.
+Nas missões M02, M03, M04 e M05, foram utilizados testes incrementais para verificar as funcionalidades da Lista Simplesmente Encadeada. Durante o desenvolvimento, foram identificados e corrigidos problemas nos testes e nas funções da lista.
 
 ### Comandos executados
 
@@ -49,6 +58,7 @@ Nas missões M02, M03 e M04, foram utilizados testes incrementais para verificar
 make -f missoes/M02/Makefile.incremental test_m02
 make -f missoes/M03/Makefile.incremental test_m03
 make -f missoes/M04/Makefile.incremental test_m04
+make -f missoes/M05/Makefile.incremental test_m05
 ```
 
 ### M02
@@ -66,10 +76,17 @@ make -f missoes/M04/Makefile.incremental test_m04
 - Resultado obtido: `M04: todos os testes passaram.`
 - Status: APROVADO.
 
+### M05
+- Comando executado: `make -f missoes/M05/Makefile.incremental test_m05`
+- Resultado obtido: `M05: todos os testes passaram.`
+- Status: APROVADO.
+
 ### Conclusão geral
 
-As implementações das missões M01, M02, M03 e M04 foram executadas e verificadas por meio dos respectivos testes.
+### Conclusão geral
 
-Na última execução, todas as quatro missões passaram nos testes realizados.
+As implementações das missões M01, M02, M03, M04 e M05 foram executadas e verificadas por meio dos respectivos testes.
+
+Na M05, os testes de inserção ordenada passaram, assim como os testes de regressão das missões M03 e M04.
 
 Os resultados foram registrados após a implementação e correção das funções de criação e destruição de músicas e da Lista Simplesmente Encadeada (LSE).

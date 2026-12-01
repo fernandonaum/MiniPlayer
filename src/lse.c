@@ -35,6 +35,7 @@ t_lse *lse_criar(void){
     }
 
     nova->inicio = NULL;
+    nova->fim = NULL;
     nova->tamanho = 0;
 
     return nova;
@@ -83,6 +84,10 @@ int lse_inserir_inicio(t_lse *lista, void *carga) {
 
     novo->prox = lista->inicio;
     lista->inicio = novo;
+
+    if(lista->fim == NULL){
+        lista->fim = novo;
+    }
     lista->tamanho++;
 
     return 1;
@@ -101,15 +106,9 @@ int lse_inserir_fim(t_lse *lista, void *carga) {
     if (lista->inicio == NULL) {
         lista->inicio = novo;
     } else {
-        t_elem *cam = lista->inicio;
-
-        while (cam->prox != NULL) {
-            cam = cam->prox;
-        }
-
-        cam->prox = novo;
+        lista->fim->prox =novo;
     }
-
+    lista->fim = novo;
     lista->tamanho++;
 
     return 1;
@@ -123,6 +122,10 @@ void *lse_remover_inicio(t_lse *lista) {
     void *carga = prim->carga;
 
     lista->inicio = prim->prox;
+
+    if(lista->inicio == NULL){
+        lista->fim = NULL;
+    }
 
     free(prim);
     lista->tamanho--;
@@ -164,6 +167,9 @@ void *lse_remover(t_lse *lista, const void *ch,
             } else {
                 ant->prox = cam->prox;
             }
+            if(cam == lista->fim){
+                lista->fim = ant;
+            }
 
             void *carga = cam->carga;
 
@@ -190,6 +196,7 @@ int lse_inserir_ordenado(t_lse *lista, void *nova_carga, t_comparador comparador
     }
 if(lista->inicio ==NULL){
     lista->inicio = novo;
+    lista->fim = novo;
     lista->tamanho = 1;
     return 1;
 }
@@ -199,6 +206,7 @@ if(lista->inicio ==NULL){
     bool nao_encontrou_posicao = true;
     while ((cam != NULL) && (nao_encontrou_posicao)) {
        void* carga  = cam->carga;
+
        if(comparador(nova_carga, carga) >= 0){
           ant = cam;
           cam = cam->prox;
@@ -213,6 +221,9 @@ if(lista->inicio ==NULL){
     }else{
         novo->prox = cam;
         ant->prox = novo;
+    }
+    if(cam == NULL){
+        lista->fim = novo;
     }
     lista->tamanho++;
     return 1;

@@ -4,6 +4,7 @@
 typedef struct elem t_elem;
 typedef struct lse{
     t_elem* inicio;
+    t_elem* fim;
     int tamanho;
 } t_lse;
 typedef void (*t_lse_visitar)(void *carga);
