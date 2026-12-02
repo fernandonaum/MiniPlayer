@@ -43,6 +43,16 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Complexidade: a operação tem custo O(n) no pior caso e espaço auxiliar O(1).
 - Gerenciamento de memória: a função aloca somente o novo nó. A responsabilidade pela liberação da carga permanece com quem a criou.
 
+## M06
+- Composição: `t_pilha` contém uma LSE (`t_lse *lista`) e delega todas as operações à interface pública da lista, sem acessar `t_elem` nem reimplementar encadeamento. Composição reutiliza o código já testado da lista; duplicar a implementação criaria um segundo encadeamento para manter e para corrigir.
+- Política LIFO: o topo da pilha é o início da lista. Exemplo: empilhar A, B e C deixa `C → B → A`; consultar o topo mostra C sem alterar a pilha; desempilhar devolve C; empilhar D resulta em `D → B → A`. A ordem de saída restante é D, B, A. Esse cenário é verificado pelo teste `intercalacao`.
+- Campo `altura`: a pilha mantém, além da lista, o contador `altura`, definido em aula. Ele é incrementado em `pilha_empilhar` somente quando a lista confirma a inserção e decrementado em `pilha_desempilhar`. Como duplica o `tamanho` da lista, é preciso mantê-lo sincronizado em toda operação que altera a pilha. Por ser privado, só é exercitado indiretamente pelos testes, por meio do comportamento da interface pública.
+- Propriedade das cargas: a pilha não copia nem assume a propriedade das cargas. No histórico, as músicas pertencem à biblioteca; por isso a pilha é destruída com callback `NULL`, e a destruição não libera as músicas. Se a pilha possuir cargas alocadas com propriedade exclusiva, o callback pode liberá-las.
+- Consulta do topo: `pilha_topo` não remove a carga, pois consultar não deve alterar o estado da pilha nem transferir a responsabilidade pela carga.
+- Remoção no fim: inserir e remover no início da LSE só alteram o ponteiro `inicio`, por isso são O(1). Remover no fim exigiria percorrer a lista até o penúltimo nó, com custo O(n), mesmo com o ponteiro `fim`, pois a lista é simplesmente encadeada.
+- Independência: cada pilha possui sua própria lista, sem compartilhar estado com outras instâncias.
+- Complexidade: `pilha_criar` O(1); `pilha_empilhar`, `pilha_desempilhar` e `pilha_topo` O(1); `pilha_destruir` O(n), desconsiderando o custo do callback.
+
 
 ## M07
 - Representação interna: o TAD `t_player` mantém uma referência para a música atual (`t_musica *atual`) e duas pilhas independentes: `historico` e `avanco`.

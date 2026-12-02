@@ -76,6 +76,13 @@
 - Argumentos inválidos na Fila: verificados com fila NULL.
 - Ponteiro fim da LSE: verificada sua atualização em inserções e remoções, incluindo lista vazia e elemento único.
 - Otimização: a inserção no final utiliza diretamente o ponteiro fim, sem percorrer a lista.
+- Pilha vazia: verificada na M06 (`pilha_topo` e `pilha_desempilhar` retornam NULL).
+- Reuso após esvaziar: verificado na M06.
+- Intercalação de empilhar, consultar e desempilhar: verificada na M06 pelo teste próprio `intercalacao`.
+- Pilhas independentes: verificado o funcionamento de duas pilhas distintas.
+- Propriedade das cargas na Pilha: a carga desempilhada volta ao chamador sem ser liberada; na destruição, o callback libera somente as cargas restantes.
+- Argumentos inválidos na Pilha: verificados com pilha NULL.
+- Falha de alocação em `pilha_criar`: tratada (libera a pilha se a lista falhar), mas não simulada.
 
 
 ## Memória
@@ -117,6 +124,11 @@ make test
 ### M05
 - Comando executado: `make -f missoes/M05/Makefile.incremental test_m05`
 - Resultado obtido: `M05: todos os testes passaram.`
+- Status: APROVADO.
+
+### M06
+- Comando executado: `make -f missoes/M06/Makefile.incremental test_m06`
+- Resultado obtido: `M06: todos os testes passaram.`
 - Status: APROVADO.
 
 ### M07

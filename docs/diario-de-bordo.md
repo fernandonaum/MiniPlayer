@@ -43,11 +43,20 @@
 - Decisão técnica e justificativa: utilizar callback comparador para determinar a posição correta de inserção, permitindo operações com diferentes tipos de carga e preservando a ordem de chegada dos elementos com valores iguais.
 - Problema encontrado e solução: a inserção ordenada exige o tratamento de diferentes posições da lista. Utilizamos os ponteiros `ant` e `cam` para realizar o encadeamento correto dos nós nos casos de inserção em lista vazia, início, meio e fim.
 - Evidências de testes: comando `make -f missoes/M05/Makefile.incremental test_m05`. Resultado final: `M05: todos os testes passaram`. Foram verificados os cenários de inserção em lista vazia, início, meio, fim, elementos duplicados e argumentos inválidos. Os testes das missões M03 e M04 também passaram.
-
 - Próxima ação: aguardar a M06.
 
+## Missão M06
+- Integrantes e papéis: Eduardo Guimarães: implementação e testes; Fernando Naum: relatório dos resultados.
+- Objetivo: implementar o TAD Pilha genérico (LIFO) por composição, reutilizando a Lista Simplesmente Encadeada.
+- O que implementamos: `pilha_criar`, `pilha_empilhar`, `pilha_desempilhar`, `pilha_topo` e `pilha_destruir`, além de um teste próprio de intercalação de operações (`intercalacao`) em `missoes/M06/test_m06.c`.
+- Decisão técnica e justificativa: a pilha não possui encadeamento próprio e delega à interface pública da LSE: `pilha_empilhar` usa `lse_inserir_inicio`, `pilha_desempilhar` usa `lse_remover_inicio` e `pilha_topo` usa `lse_primeiro`. O topo da pilha corresponde ao início da lista. Mantivemos o campo `altura`, definido em aula, atualizado em `pilha_empilhar` (somente quando a lista confirma o sucesso) e em `pilha_desempilhar`.
+- Problema encontrado e solução: (1) `pilha_vazia` era usada antes de ser declarada, o que impedia a compilação; a função foi movida para antes do primeiro uso. (2) `pilha_destruir` retornava valor em função `void`, usava um laço que chamava o callback mesmo quando `NULL` e não liberava a própria pilha; passou a repassar o callback para `lse_destruir` e a chamar `free(p)`. (3) `pilha_criar` não tratava falhas de alocação; agora libera a pilha se `lse_criar` falhar. (4) `altura` não era atualizada ao empilhar, o que fazia a destruição liberar menos cargas que o esperado.
+- Evidências de testes: comando `make -f missoes/M06/Makefile.incremental test_m06`. Resultado: `M06: todos os testes passaram`. O teste próprio `intercalacao` empilha A, B e C, consulta o topo, desempilha, empilha D e confere a ordem de saída restante (D, B, A), o esvaziamento e o reuso da pilha. Testes das missões M02 a M05 também passaram. Detalhes em `docs/relatorio-testes.md`.
+- Próxima ação: usar duas pilhas independentes no controlador Player (M07).
+
+
 ## Missão M07
-- Integrantes e papéis: Fernando Naum e Eduardo Guimarães.
+- Integrantes e papéis: Fernando Naum: relatório dos resultados; Eduardo Guimarães: implementação e testes.
 - Objetivo: implementar o TAD Player com histórico e navegação entre músicas.
 - O que implementamos: `player_criar`, `player_reproduzir`, `player_anterior`, `player_avancar`, `player_atual` e `player_destruir`.
 - Decisão técnica e justificativa: utilizar duas pilhas independentes, uma para o histórico e outra para o avanço. O player armazena referências às músicas, sem assumir sua propriedade.
@@ -56,7 +65,7 @@
 - Próxima ação: atualizar o relatório de testes e revisar a documentação da missão.
 
 ## Missão M08
-- Integrantes e papéis: Fernando Naum e Eduardo Guimarães.
+- Integrantes e papéis: Fernando Naum: relatório dos resultados; Eduardo Guimarães: implementação e testes.
 - Objetivo: implementar o TAD Fila utilizando a Lista Simplesmente Encadeada e otimizar a inserção no final da LSE.
 - O que implementamos: `fila_criar`, `fila_enfileirar`, `fila_desenfileirar`, `fila_frente`, `fila_destruir` e a otimização da LSE com o ponteiro `fim`.
 - Decisão técnica e justificativa: utilizar composição, mantendo uma LSE dentro da Fila. A fila delega suas operações às funções da lista, preservando a política FIFO. O ponteiro `fim` permite inserir diretamente no último nó.

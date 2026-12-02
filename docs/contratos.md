@@ -130,6 +130,53 @@ Para **cada função**, preencher:
 - Invariantes preservadas: tamanho corresponde à quantidade de nós; encadeamento permanece válido; último nó aponta para NULL.
 - Testes associados: `missoes/M05/test_m05.c` (`teste_vazia_inicio_meio_fim`, `teste_duplicados_estaveis` e `teste_invalido_e_reinsercao`).
 
+## M06
+
+### pilha_criar
+- Nome e assinatura: `t_pilha *pilha_criar(void)`
+- Pré-condições: nenhuma.
+- Pós-condições: existe uma pilha vazia com uma lista interna vazia e `altura == 0`.
+- Valor de retorno em sucesso/falha: ponteiro para a pilha; `NULL` se alguma alocação falhar, liberando qualquer alocação parcial.
+- Quem aloca/libera a memória: a função aloca a pilha e a lista; quem chamou libera com `pilha_destruir`.
+- Invariantes preservadas: `altura` é igual ao número de elementos da lista; pilha nova está vazia.
+- Testes associados: `missoes/M06/test_m06.c` (`lifo`, `independentes`, `propriedade`, `intercalacao`).
+
+### pilha_empilhar
+- Nome e assinatura: `int pilha_empilhar(t_pilha *pilha, void *carga)`
+- Pré-condições: pilha válida; carga não nula.
+- Pós-condições: a carga passa a ser o topo; `altura` incrementada em 1.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se a pilha for `NULL` ou ocorrer falha de alocação, sem alterar a pilha.
+- Quem aloca/libera a memória: a lista aloca o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: `altura` só aumenta quando a lista confirma a inserção.
+- Testes associados: `test_m06.c` (`lifo`, `independentes`, `invalidos`, `intercalacao`).
+
+### pilha_desempilhar
+- Nome e assinatura: `void *pilha_desempilhar(t_pilha *pilha)`
+- Pré-condições: pilha válida ou `NULL`.
+- Pós-condições: o topo é removido; `altura` decrementada em 1.
+- Valor de retorno em sucesso/falha: carga do topo; `NULL` se a pilha estiver vazia ou for inválida.
+- Quem aloca/libera a memória: libera somente o nó; a carga não é liberada e volta ao chamador.
+- Invariantes preservadas: ordem LIFO; `altura` igual ao número de elementos.
+- Testes associados: `test_m06.c` (`lifo`, `independentes`, `propriedade`, `invalidos`, `intercalacao`).
+
+### pilha_topo
+- Nome e assinatura: `void *pilha_topo(const t_pilha *pilha)`
+- Pré-condições: pilha válida ou `NULL`.
+- Pós-condições: a pilha não é alterada; o elemento não é removido.
+- Valor de retorno em sucesso/falha: carga do topo; `NULL` se a pilha estiver vazia ou for inválida.
+- Quem aloca/libera a memória: ninguém.
+- Invariantes preservadas: todas (somente leitura).
+- Testes associados: `test_m06.c` (`lifo`, `independentes`, `invalidos`, `intercalacao`).
+
+### pilha_destruir
+- Nome e assinatura: `void pilha_destruir(t_pilha *pilha, void (*destruir_carga)(void *))`
+- Pré-condições: pilha válida ou `NULL`; a pilha não pode ser usada depois da chamada.
+- Pós-condições: nós, lista e objeto pilha liberados; o callback, se fornecido, é chamado para cada carga restante.
+- Valor de retorno em sucesso/falha: não retorna valor; `NULL` não tem efeito.
+- Quem aloca/libera a memória: libera nós, lista e pilha; as cargas só são liberadas se houver callback (pilha com referências emprestadas usa callback `NULL`).
+- Invariantes preservadas: não se aplica após a destruição.
+- Testes associados: `test_m06.c` (`propriedade`, `invalidos`, `intercalacao`).
+
 ## M07
 
 ### player_criar

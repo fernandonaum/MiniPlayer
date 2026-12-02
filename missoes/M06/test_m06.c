@@ -50,7 +50,35 @@ static void invalidos(void) {
     assert(pilha_desempilhar(NULL)==NULL);
     pilha_destruir(NULL,liberar);
 }
+static void intercalacao(void) {
+    int a = 1, b = 2, c = 3, d = 4;
+    t_pilha *p = pilha_criar(); assert(p);
+
+    assert(pilha_empilhar(p, &a) == 1);
+    assert(pilha_empilhar(p, &b) == 1);
+    assert(pilha_empilhar(p, &c) == 1);
+    assert(pilha_topo(p) == &c);            /* consulta não remove */
+
+    assert(pilha_desempilhar(p) == &c);     /* sai C */
+    assert(pilha_topo(p) == &b);
+
+    assert(pilha_empilhar(p, &d) == 1);     /* D vira o topo */
+    assert(pilha_topo(p) == &d);
+
+    assert(pilha_desempilhar(p) == &d);     /* ordem restante: D, B, A */
+    assert(pilha_desempilhar(p) == &b);
+    assert(pilha_topo(p) == &a);
+    assert(pilha_desempilhar(p) == &a);
+
+    assert(pilha_topo(p) == NULL);          /* esvaziou */
+    assert(pilha_desempilhar(p) == NULL);
+
+    assert(pilha_empilhar(p, &b) == 1);     /* reuso após esvaziar */
+    assert(pilha_topo(p) == &b);
+
+    pilha_destruir(p, NULL);
+}
 int main(void) {
-    lifo(); independentes(); propriedade(); invalidos();
+    lifo(); independentes(); propriedade(); invalidos(); intercalacao();
     puts("M06: todos os testes passaram."); return 0;
 }
