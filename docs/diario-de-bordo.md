@@ -45,3 +45,12 @@
 - Evidências de testes: comando `make -f missoes/M05/Makefile.incremental test_m05`. Resultado final: `M05: todos os testes passaram`. Foram verificados os cenários de inserção em lista vazia, início, meio, fim, elementos duplicados e argumentos inválidos. Os testes das missões M03 e M04 também passaram.
 
 - Próxima ação: aguardar a M06.
+
+## Missão M07
+- Integrantes e papéis: Fernando Naum e Eduardo Guimarães.
+- Objetivo: implementar o TAD Player com histórico e navegação entre músicas.
+- O que implementamos: `player_criar`, `player_reproduzir`, `player_anterior`, `player_avancar`, `player_atual` e `player_destruir`.
+- Decisão técnica e justificativa: utilizar duas pilhas independentes, uma para o histórico e outra para o avanço. O player armazena referências às músicas, sem assumir sua propriedade.
+- Problema encontrado e solução: foi necessário garantir que a navegação transferisse as músicas entre as pilhas sem perder referências. Também foi tratado o caso de reproduzir novamente a mesma música, sem alterar o estado do player.
+- Evidências de testes: comando `make -f missoes/M07/Makefile.incremental test_m07`. Resultado: `M07: todos os testes passaram`.
+- Próxima ação: atualizar o relatório de testes e revisar a documentação da missão.

@@ -42,3 +42,13 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Estabilidade: elementos com valores iguais são inseridos após os elementos equivalentes já existentes, preservando a ordem de chegada.
 - Complexidade: a operação tem custo O(n) no pior caso e espaço auxiliar O(1).
 - Gerenciamento de memória: a função aloca somente o novo nó. A responsabilidade pela liberação da carga permanece com quem a criou.
+
+
+## M07
+- Representação interna: o TAD `t_player` mantém uma referência para a música atual (`t_musica *atual`) e duas pilhas independentes: `historico` e `avanco`.
+- Composição: o player utiliza exclusivamente a interface pública de `pilha.h`, sem acessar a representação interna da pilha ou da LSE.
+- Reprodução: quando uma música diferente é selecionada, a música atual é transferida para o histórico, a nova música passa a ser a atual e a pilha de avanço é esvaziada.
+- Navegação: `player_anterior` transfere a música atual para o avanço e recupera a última música do histórico. `player_avancar` realiza a operação inversa.
+- Referências compartilhadas: o player não é proprietário das músicas. Ele armazena apenas referências, portanto, ao destruir o player, libera somente as duas pilhas e a estrutura do controlador.
+- Independência: cada instância de `t_player` possui suas próprias pilhas, sem compartilhar o estado de navegação com outros players.
+- Complexidade: anterior e avançar possuem custo O(1). Reproduzir outra música pode custar O(k), devido à limpeza da pilha de avanço, sendo k o número de elementos nela.

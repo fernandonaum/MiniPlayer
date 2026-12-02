@@ -129,3 +129,59 @@ Para **cada função**, preencher:
 - Quem aloca/libera a memória: a função aloca o nó; a carga continua pertencendo a quem a criou.
 - Invariantes preservadas: tamanho corresponde à quantidade de nós; encadeamento permanece válido; último nó aponta para NULL.
 - Testes associados: `missoes/M05/test_m05.c` (`teste_vazia_inicio_meio_fim`, `teste_duplicados_estaveis` e `teste_invalido_e_reinsercao`).
+
+## M07
+
+### player_criar
+- Nome e assinatura: `t_player *player_criar(void)`
+- Pré-condições: nenhuma.
+- Pós-condições: cria um player sem música atual e com duas pilhas vazias.
+- Valor de retorno em sucesso/falha: ponteiro para o player; NULL em falha de alocação.
+- Quem aloca/libera a memória: aloca o controlador e as duas pilhas.
+- Invariantes preservadas: histórico e avanço independentes; música atual inicialmente NULL.
+- Testes associados: `missoes/M07/test_m07.c`.
+
+### player_reproduzir
+- Nome e assinatura: `int player_reproduzir(t_player *p, t_musica *m)`
+- Pré-condições: player e música diferentes de NULL.
+- Pós-condições: se a música for diferente da atual, guarda a atual no histórico, seleciona a nova e limpa o avanço. Se for a mesma referência, não altera o estado.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 para argumentos inválidos ou falha ao empilhar.
+- Quem aloca/libera a memória: a pilha aloca os nós; as músicas continuam pertencendo ao chamador.
+- Invariantes preservadas: não armazena NULL nas pilhas; falha de empilhamento preserva o estado.
+- Testes associados: `missoes/M07/test_m07.c` (`navegacao` e `invalidos`).
+
+### player_anterior
+- Nome e assinatura: `int player_anterior(t_player *p)`
+- Pré-condições: player válido.
+- Pós-condições: transfere a música atual para o avanço e recupera a música do topo do histórico.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se o histórico estiver vazio, player inválido ou empilhamento falhar.
+- Quem aloca/libera a memória: a pilha aloca os nós; as músicas não são liberadas.
+- Invariantes preservadas: falha de empilhamento não altera o estado anterior.
+- Testes associados: `missoes/M07/test_m07.c` (`navegacao`).
+
+### player_avancar
+- Nome e assinatura: `int player_avancar(t_player *p)`
+- Pré-condições: player válido.
+- Pós-condições: transfere a música atual para o histórico e recupera a música do topo do avanço.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se o avanço estiver vazio, player inválido ou empilhamento falhar.
+- Quem aloca/libera a memória: a pilha aloca os nós; as músicas não são liberadas.
+- Invariantes preservadas: falha de empilhamento não altera o estado anterior.
+- Testes associados: `missoes/M07/test_m07.c` (`navegacao`).
+
+### player_atual
+- Nome e assinatura: `t_musica *player_atual(const t_player *p)`
+- Pré-condições: player válido ou NULL.
+- Pós-condições: retorna a referência da música atual sem alterar o player.
+- Valor de retorno em sucesso/falha: referência da música atual; NULL se não houver música ou player.
+- Quem aloca/libera a memória: ninguém.
+- Invariantes preservadas: todas.
+- Testes associados: `missoes/M07/test_m07.c` (`navegacao` e `invalidos`).
+
+### player_destruir
+- Nome e assinatura: `void player_destruir(t_player *p)`
+- Pré-condições: player válido ou NULL.
+- Pós-condições: libera as duas pilhas e o controlador, sem destruir as músicas.
+- Valor de retorno em sucesso/falha: não retorna valor.
+- Quem aloca/libera a memória: libera o controlador, as pilhas e seus nós; as músicas permanecem com o proprietário.
+- Invariantes preservadas: não se aplica após a destruição.
+- Testes associados: `missoes/M07/test_m07.c` (`navegacao`, `independentes` e `invalidos`).

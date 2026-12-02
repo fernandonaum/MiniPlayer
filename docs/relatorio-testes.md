@@ -28,6 +28,19 @@
 | T24 | M05 | lse_inserir_ordenado | Lista nula e comparador nulo | Retornar 0 sem modificar a lista | Teste passou | Aprovado |
 | T25 | M05 | lse_inserir_ordenado | Reinserção da mesma carga | Permitir a inserção e atualizar o tamanho | Teste passou | Aprovado |
 | T26 | M05 | Carga genérica | Inserção ordenada de músicas por ID | Comparação utilizando callback | Teste passou | Aprovado |
+| T27 | M06 | pilha_criar | Criar pilha vazia | Retornar pilha válida | Teste passou | Aprovado |
+| T28 | M06 | pilha_empilhar | Empilhar elementos | Elementos adicionados ao topo | Teste passou | Aprovado |
+| T29 | M06 | pilha_desempilhar | Desempilhar elementos | Retornar elementos na ordem LIFO | Teste passou | Aprovado |
+| T30 | M06 | pilha_topo | Consultar topo | Retornar o elemento sem removê-lo | Teste passou | Aprovado |
+| T31 | M06 | pilha_destruir | Destruir pilha | Liberar estrutura sem erro | Teste passou | Aprovado |
+| T32 | M07 | player_criar | Criar player | Player sem música atual e com pilhas vazias | Teste passou | Aprovado |
+| T33 | M07 | player_reproduzir | Reproduzir músicas diferentes | Atualizar música atual e histórico | Teste passou | Aprovado |
+| T34 | M07 | player_anterior | Navegar para música anterior | Recuperar música do histórico | Teste passou | Aprovado |
+| T35 | M07 | player_avancar | Avançar na navegação | Recuperar música da pilha de avanço | Teste passou | Aprovado |
+| T36 | M07 | player_reproduzir | Reproduzir a mesma música | Manter o estado sem alterações | Teste passou | Aprovado |
+| T37 | M07 | Navegação independente | Utilizar dois players | Manter históricos independentes | Teste passou | Aprovado |
+| T38 | M07 | Argumentos inválidos | Utilizar player ou música NULL | Retornar valores previstos pelo contrato | Teste passou | Aprovado |
+
 
 ## Casos-limite
 
@@ -48,9 +61,9 @@
 
 ## Memória
 
-Na M01, foram realizados testes de criação e destruição de músicas, incluindo argumentos nulos e textos maiores que a capacidade dos campos.
+Nas missões M01 a M07, foram realizados testes de criação, destruição, inserção, remoção, navegação e tratamento de argumentos inválidos.
 
-Nas missões M02, M03, M04 e M05, foram utilizados testes incrementais para verificar as funcionalidades da Lista Simplesmente Encadeada. Durante o desenvolvimento, foram identificados e corrigidos problemas nos testes e nas funções da lista.
+A responsabilidade pela liberação das cargas foi mantida conforme os contratos de cada TAD. Na M06 e na M07, as estruturas Pilha e Player liberam seus próprios nós e estruturas, sem destruir as músicas armazenadas.
 
 ### Comandos executados
 
@@ -59,6 +72,8 @@ make -f missoes/M02/Makefile.incremental test_m02
 make -f missoes/M03/Makefile.incremental test_m03
 make -f missoes/M04/Makefile.incremental test_m04
 make -f missoes/M05/Makefile.incremental test_m05
+make -f missoes/M06/Makefile.incremental test_m06
+make -f missoes/M07/Makefile.incremental test_m07
 ```
 
 ### M02
@@ -81,12 +96,21 @@ make -f missoes/M05/Makefile.incremental test_m05
 - Resultado obtido: `M05: todos os testes passaram.`
 - Status: APROVADO.
 
-### Conclusão geral
+### M07
+- Comando executado: `make -f missoes/M07/Makefile.incremental test_m07`
+- Resultado obtido: `M07: todos os testes passaram.`
+- Status: APROVADO.
+
+### Testes de regressão
+- As missões M02, M03, M04, M05, M06 e M07 foram executadas individualmente e passaram.
+- O comando `make test` apresentou falha no teste da fila, relacionado à implementação da M08 (`fila_criar`).
+- Essa falha não está relacionada aos testes específicos da M07.
+
 
 ### Conclusão geral
 
-As implementações das missões M01, M02, M03, M04 e M05 foram executadas e verificadas por meio dos respectivos testes.
+As implementações das missões M01 a M07 foram verificadas por meio dos respectivos testes incrementais.
 
-Na M05, os testes de inserção ordenada passaram, assim como os testes de regressão das missões M03 e M04.
+Os testes confirmaram o funcionamento das operações de criação e destruição de músicas, das funcionalidades da Lista Simplesmente Encadeada, da Pilha e da navegação entre músicas no Player.
 
-Os resultados foram registrados após a implementação e correção das funções de criação e destruição de músicas e da Lista Simplesmente Encadeada (LSE).
+As missões M02, M03, M04, M05, M06 e M07 foram aprovadas em suas execuções individuais.
