@@ -52,3 +52,14 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Referências compartilhadas: o player não é proprietário das músicas. Ele armazena apenas referências, portanto, ao destruir o player, libera somente as duas pilhas e a estrutura do controlador.
 - Independência: cada instância de `t_player` possui suas próprias pilhas, sem compartilhar o estado de navegação com outros players.
 - Complexidade: anterior e avançar possuem custo O(1). Reproduzir outra música pode custar O(k), devido à limpeza da pilha de avanço, sendo k o número de elementos nela.
+
+## M08
+- Representação interna da fila: o TAD `t_fila` mantém uma referência para uma LSE (`t_lse *lista`), utilizando composição.
+- Enfileiramento: `fila_enfileirar` delega a inserção para `lse_inserir_fim`, mantendo a política FIFO.
+- Desenfileiramento: `fila_desenfileirar` utiliza `lse_remover_inicio`, removendo o elemento mais antigo.
+- Consulta: `fila_frente` utiliza `lse_primeiro` sem remover o elemento.
+- Destruição: `fila_destruir` delega a liberação para `lse_destruir`, podendo utilizar um callback para destruir as cargas restantes.
+- Otimização da LSE: foi adicionado o ponteiro `fim` à representação de `t_lse`, permitindo acessar diretamente o último nó.
+- Invariantes: lista vazia possui `inicio` e `fim` iguais a NULL; lista com um elemento possui `inicio == fim`; em listas não vazias, `fim->prox == NULL`.
+- Complexidade: `lse_inserir_fim` passou de O(n) para O(1). Consequentemente, `fila_enfileirar` também passou de O(n) para O(1). As operações de busca e inserção ordenada continuam O(n) no pior caso.
+- Gerenciamento de memória: a fila libera seus nós e sua estrutura, enquanto as cargas são liberadas somente quando um callback é fornecido.

@@ -54,3 +54,14 @@
 - Problema encontrado e solução: foi necessário garantir que a navegação transferisse as músicas entre as pilhas sem perder referências. Também foi tratado o caso de reproduzir novamente a mesma música, sem alterar o estado do player.
 - Evidências de testes: comando `make -f missoes/M07/Makefile.incremental test_m07`. Resultado: `M07: todos os testes passaram`.
 - Próxima ação: atualizar o relatório de testes e revisar a documentação da missão.
+
+## Missão M08
+- Integrantes e papéis: Fernando Naum e Eduardo Guimarães.
+- Objetivo: implementar o TAD Fila utilizando a Lista Simplesmente Encadeada e otimizar a inserção no final da LSE.
+- O que implementamos: `fila_criar`, `fila_enfileirar`, `fila_desenfileirar`, `fila_frente`, `fila_destruir` e a otimização da LSE com o ponteiro `fim`.
+- Decisão técnica e justificativa: utilizar composição, mantendo uma LSE dentro da Fila. A fila delega suas operações às funções da lista, preservando a política FIFO. O ponteiro `fim` permite inserir diretamente no último nó.
+- Problemas encontrados e soluções: identificamos que a estrutura `t_lse` já estava definida em `include/lse.h`, evitando duplicar sua declaração em `src/lse.c`. Também revisamos as operações de inserção e remoção para manter o ponteiro `fim` atualizado.
+- Evidências de testes: `make -f missoes/M08/Makefile.incremental test_m08`, com resultado `M08: testes aprovados`. Os testes das missões M02 a M07 também passaram após a otimização.
+- Teste geral: `make test`. Resultado: `test_musica: OK`, `test_lse: OK`, `test_pilha: OK` e `test_fila: OK`.
+- Complexidade: `lse_inserir_fim` e `fila_enfileirar` passaram de O(n) para O(1). As demais complexidades foram preservadas.
+- Próxima ação: integrar a Fila ao controlador Player na M09.

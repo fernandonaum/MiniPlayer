@@ -8,11 +8,7 @@ struct elem {
     void *carga;
     struct elem *prox;
 };
-//struct lse {
-//    t_elem *inicio;
-//    int tamanho;
-    /* M08 (otimizacao opcional): t_elem *fim; */
-//};
+
 /* Implementacoes das missoes M02, M03 e M04. */
 t_elem* criar_elem_lse(void* carga) {
     t_elem* novo = malloc(sizeof(t_elem));
@@ -248,6 +244,10 @@ void lse_destruir(t_lse *lista,
         free(cam);
         cam = prox;
     }
+
+    lista->inicio = NULL;
+    lista->fim = NULL;
+    lista->tamanho = 0;
 
     free(lista);
 }

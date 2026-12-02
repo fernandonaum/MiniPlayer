@@ -40,6 +40,16 @@
 | T36 | M07 | player_reproduzir | Reproduzir a mesma música | Manter o estado sem alterações | Teste passou | Aprovado |
 | T37 | M07 | Navegação independente | Utilizar dois players | Manter históricos independentes | Teste passou | Aprovado |
 | T38 | M07 | Argumentos inválidos | Utilizar player ou música NULL | Retornar valores previstos pelo contrato | Teste passou | Aprovado |
+| T39 | M08 | fila_criar | Criar fila vazia | Retornar fila válida | Teste passou | Aprovado |
+| T40 | M08 | fila_enfileirar | Inserir elementos na fila | Inserir no final, preservando FIFO | Teste passou | Aprovado |
+| T41 | M08 | fila_desenfileirar | Remover elementos | Retornar na ordem FIFO | Teste passou | Aprovado |
+| T42 | M08 | fila_frente | Consultar fila não vazia | Retornar o primeiro elemento sem removê-lo | Teste passou | Aprovado |
+| T43 | M08 | fila_destruir | Destruir fila com callback | Liberar cargas restantes utilizando callback | Teste passou | Aprovado |
+| T44 | M08 | Argumentos inválidos | Utilizar fila NULL | Retornos conforme contrato | Teste passou | Aprovado |
+| T45 | M08 | LSE com ponteiro fim | Inserções e remoções em diferentes posições | Verificar o funcionamento da lista após inserções e remoções, incluindo lista vazia e elemento único | Teste passou | Aprovado |
+| T46 | M08 | lse_inserir_fim | Análise da implementação | Inserção no final com complexidade O(1) | Código utiliza diretamente o ponteiro `fim`, sem percorrer a lista | Verificado |
+
+
 
 
 ## Casos-limite
@@ -58,12 +68,23 @@
 - Estabilidade de elementos duplicados: verificada na M05.
 - Reinserção da mesma carga: verificada na M05.
 - Argumentos inválidos na inserção ordenada: verificados na M05, incluindo lista nula e comparador nulo.
+- Fila vazia: verificada na M08, incluindo consulta à frente e desenfileiramento.
+- Ordem FIFO: verificada na M08 com inserções e remoções consecutivas.
+- Filas independentes: verificado o funcionamento de duas filas distintas.
+- Propriedade das cargas: verificado na M08 que a carga removida é retornada ao chamador e não é liberada pela Fila; as cargas restantes podem ser liberadas pelo callback de destruição.
+- Callback de destruição: verificada a liberação das cargas restantes ao destruir a fila.
+- Argumentos inválidos na Fila: verificados com fila NULL.
+- Ponteiro fim da LSE: verificada sua atualização em inserções e remoções, incluindo lista vazia e elemento único.
+- Otimização: a inserção no final utiliza diretamente o ponteiro fim, sem percorrer a lista.
+
 
 ## Memória
 
-Nas missões M01 a M07, foram realizados testes de criação, destruição, inserção, remoção, navegação e tratamento de argumentos inválidos.
 
-A responsabilidade pela liberação das cargas foi mantida conforme os contratos de cada TAD. Na M06 e na M07, as estruturas Pilha e Player liberam seus próprios nós e estruturas, sem destruir as músicas armazenadas.
+Nas missões M01 a M08, foram realizados testes de criação, destruição, inserção, remoção, navegação e tratamento de argumentos inválidos.
+
+A responsabilidade pela liberação das cargas foi mantida conforme os contratos de cada TAD. Na M06 e na M07, as estruturas Pilha e Player liberam seus próprios nós e estruturas, sem destruir as músicas armazenadas. Na M08, a Fila permite liberar as cargas restantes por meio de callback, enquanto elementos removidos são retornados ao chamador sem serem destruídos.
+
 
 ### Comandos executados
 
@@ -74,6 +95,8 @@ make -f missoes/M04/Makefile.incremental test_m04
 make -f missoes/M05/Makefile.incremental test_m05
 make -f missoes/M06/Makefile.incremental test_m06
 make -f missoes/M07/Makefile.incremental test_m07
+make -f missoes/M08/Makefile.incremental test_m08
+make test
 ```
 
 ### M02
@@ -101,16 +124,23 @@ make -f missoes/M07/Makefile.incremental test_m07
 - Resultado obtido: `M07: todos os testes passaram.`
 - Status: APROVADO.
 
+### M08
+- Comando executado: `make -f missoes/M08/Makefile.incremental test_m08`
+- Resultado obtido: `M08: testes aprovados`.
+- Status: APROVADO.
+
 ### Testes de regressão
-- As missões M02, M03, M04, M05, M06 e M07 foram executadas individualmente e passaram.
-- O comando `make test` apresentou falha no teste da fila, relacionado à implementação da M08 (`fila_criar`).
-- Essa falha não está relacionada aos testes específicos da M07.
+- As missões M02, M03, M04, M05, M06, M07 e M08 foram executadas individualmente e passaram.
+- O comando `make test` foi executado com sucesso.
+- Resultados: `test_musica: OK`, `test_lse: OK`, `test_pilha: OK` e `test_fila: OK`.
 
 
 ### Conclusão geral
 
-As implementações das missões M01 a M07 foram verificadas por meio dos respectivos testes incrementais.
+As implementações das missões M01 a M08 foram verificadas por meio dos respectivos testes incrementais.
 
-Os testes confirmaram o funcionamento das operações de criação e destruição de músicas, das funcionalidades da Lista Simplesmente Encadeada, da Pilha e da navegação entre músicas no Player.
+Os testes confirmaram o funcionamento das operações de criação e destruição de músicas, das funcionalidades da Lista Simplesmente Encadeada, da Pilha, da navegação entre músicas no Player e da Fila.
 
-As missões M02, M03, M04, M05, M06 e M07 foram aprovadas em suas execuções individuais.
+A otimização da LSE também foi validada, garantindo a inserção no final em O(1) por meio do ponteiro `fim`.
+
+As missões M02, M03, M04, M05, M06, M07 e M08 foram aprovadas em suas execuções individuais. O teste geral `make test` também foi executado com sucesso.

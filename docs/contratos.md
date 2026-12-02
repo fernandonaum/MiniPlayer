@@ -185,3 +185,62 @@ Para **cada função**, preencher:
 - Quem aloca/libera a memória: libera o controlador, as pilhas e seus nós; as músicas permanecem com o proprietário.
 - Invariantes preservadas: não se aplica após a destruição.
 - Testes associados: `missoes/M07/test_m07.c` (`navegacao`, `independentes` e `invalidos`).
+
+## M08
+
+### fila_criar
+- Nome e assinatura: `t_fila *fila_criar(void)`
+- Pré-condições: nenhuma.
+- Pós-condições: cria uma fila vazia com uma LSE interna.
+- Valor de retorno em sucesso/falha: ponteiro para a fila; NULL em falha de alocação.
+- Quem aloca/libera a memória: aloca a fila e a lista interna.
+- Invariantes preservadas: fila inicialmente vazia.
+- Testes associados: `missoes/M08/test_m08.c` (`fifo`).
+
+### fila_enfileirar
+- Nome e assinatura: `int fila_enfileirar(t_fila *fila, void *carga)`
+- Pré-condições: fila válida.
+- Pós-condições: adiciona a carga ao final da fila.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 em caso de fila inválida ou falha de alocação.
+- Quem aloca/libera a memória: a LSE aloca o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: mantém a ordem FIFO.
+- Testes associados: `missoes/M08/test_m08.c` (`fifo` e `propriedade`).
+
+### fila_desenfileirar
+- Nome e assinatura: `void *fila_desenfileirar(t_fila *fila)`
+- Pré-condições: fila válida ou NULL.
+- Pós-condições: remove o primeiro elemento da fila.
+- Valor de retorno em sucesso/falha: carga removida; NULL se a fila estiver vazia ou for inválida.
+- Quem aloca/libera a memória: libera somente o nó; a carga continua pertencendo a quem a criou.
+- Invariantes preservadas: mantém a ordem FIFO.
+- Testes associados: `missoes/M08/test_m08.c` (`fifo` e `propriedade`).
+
+### fila_frente
+- Nome e assinatura: `void *fila_frente(const t_fila *fila)`
+- Pré-condições: fila válida ou NULL.
+- Pós-condições: consulta o primeiro elemento sem removê-lo.
+- Valor de retorno em sucesso/falha: carga da frente; NULL se a fila estiver vazia ou for inválida.
+- Quem aloca/libera a memória: ninguém.
+- Invariantes preservadas: não modifica a fila.
+- Testes associados: `missoes/M08/test_m08.c` (`fifo`).
+
+### fila_destruir
+- Nome e assinatura: `void fila_destruir(t_fila *fila, void (*destruir_carga)(void *))`
+- Pré-condições: fila válida ou NULL.
+- Pós-condições: libera a fila e sua lista interna; as cargas restantes são liberadas quando um callback é fornecido.
+- Valor de retorno em sucesso/falha: não retorna valor.
+- Quem aloca/libera a memória: libera a fila e os nós; o callback pode liberar as cargas.
+- Invariantes preservadas: não se aplica após a destruição.
+- Testes associados: `missoes/M08/test_m08.c` (`fifo` e `propriedade`).
+
+### Otimização da LSE — ponteiro fim
+- Representação: `t_lse` possui os ponteiros `inicio` e `fim`, além de `tamanho`.
+- Lista vazia: `inicio == NULL`, `fim == NULL` e `tamanho == 0`.
+- Lista com um elemento: `inicio == fim`.
+- Lista não vazia: `fim` é alcançável a partir de `inicio` e `fim->prox == NULL`.
+- Inserção no final: `lse_inserir_fim` utiliza diretamente o ponteiro `fim`, sem percorrer os nós.
+- Remoções: `lse_remover_inicio` e `lse_remover` atualizam `fim` quando o último elemento é removido.
+- Inserção ordenada: atualiza `fim` quando o novo elemento é inserido no final.
+- Complexidade: `lse_inserir_fim` passou de O(n) para O(1), e `fila_enfileirar` também passou de O(n) para O(1).
+- Testes associados: `missoes/M08/test_m08.c` (`lista_mista`).
+
