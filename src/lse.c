@@ -8,6 +8,11 @@ struct elem {
     void *carga;
     struct elem *prox;
 };
+struct lse {
+    t_elem *inicio;
+    t_elem *fim;
+    int tamanho;
+};
 
 /* Implementacoes das missoes M02, M03 e M04. */
 t_elem* criar_elem_lse(void* carga) {
@@ -203,7 +208,7 @@ if(lista->inicio ==NULL){
     while ((cam != NULL) && (nao_encontrou_posicao)) {
        void* carga  = cam->carga;
 
-       if(comparador(nova_carga, carga) >= 0){
+       if(comparador(carga, nova_carga) <= 0){
           ant = cam;
           cam = cam->prox;
        }else{

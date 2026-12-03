@@ -2,11 +2,7 @@
 #define LSE_H
 /* t_elem e opaco; os campos de t_lse sao definidos neste cabecalho. */
 typedef struct elem t_elem;
-typedef struct lse{
-    t_elem* inicio;
-    t_elem* fim;
-    int tamanho;
-} t_lse;
+typedef struct lse t_lse;
 typedef void (*t_lse_visitar)(void *carga);
 
 void lse_percorrer(const t_lse *lista, t_lse_visitar cb_visitar);

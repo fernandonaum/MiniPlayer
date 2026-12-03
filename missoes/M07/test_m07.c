@@ -56,7 +56,29 @@ static void invalidos(void) {
     player_destruir(p);
     p=player_criar(); assert(p); player_destruir(p);
 }
+
+static void limpeza_avanco(void) {
+    t_musica a={.id=1}, b={.id=2}, c={.id=3}, d={.id=4};
+    t_player *p=player_criar(); assert(p);
+
+    assert(player_reproduzir(p,&a)==1);
+    assert(player_reproduzir(p,&b)==1);
+    assert(player_reproduzir(p,&c)==1);
+
+    assert(player_anterior(p)==1 && player_atual(p)==&b);
+    assert(player_anterior(p)==1 && player_atual(p)==&a);
+
+    assert(player_reproduzir(p,&d)==1 && player_atual(p)==&d);
+    assert(player_avancar(p)==0 && player_atual(p)==&d);
+
+    assert(player_anterior(p)==1 && player_atual(p)==&a);
+    assert(player_anterior(p)==0);
+    assert(player_avancar(p)==1 && player_atual(p)==&d);
+    assert(player_avancar(p)==0);
+
+    player_destruir(p);
+}
 int main(void) {
-    navegacao(); independentes(); invalidos();
+    navegacao(); independentes(); invalidos(); limpeza_avanco();
     puts("M07: todos os testes passaram."); return 0;
 }
