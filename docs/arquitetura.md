@@ -7,9 +7,14 @@
 | pilha | Política LIFO | lse |
 | fila | Política FIFO | lse |
 | miniplayer | Simulação e integração | demais TADs |
+| persistencia | Salvamento e carregamento da biblioteca | lse, musica e biblioteca padrão |
 
 ## Diagrama de dependências
-MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
+MiniPlayer → (LSE, Pilha, Fila, Persistência)
+Pilha → LSE
+Fila → LSE
+Persistência → (LSE, Música, biblioteca padrão)
+LSE → t_elem interno
 
 ## Decisões técnicas (preencher)
 - Por que `void *`?
@@ -73,3 +78,20 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Invariantes: lista vazia possui `inicio` e `fim` iguais a NULL; lista com um elemento possui `inicio == fim`; em listas não vazias, `fim->prox == NULL`.
 - Complexidade: `lse_inserir_fim` passou de O(n) para O(1). Consequentemente, `fila_enfileirar` também passou de O(n) para O(1). As operações de busca e inserção ordenada continuam O(n) no pior caso.
 - Gerenciamento de memória: a fila libera seus nós e sua estrutura, enquanto as cargas são liberadas somente quando um callback é fornecido.
+
+
+ 
+## M10 — Persistência da biblioteca
+
+- Novo módulo: foi criado o módulo `persistencia`, responsável por salvar a biblioteca em arquivo textual e reconstruí-la posteriormente.
+- Separação de responsabilidades: o módulo de persistência utiliza exclusivamente a interface pública da LSE, sem acessar diretamente os nós internos.
+- Formato do arquivo: cada música é armazenada em uma linha com quatro campos separados por ponto e vírgula: ID, título, artista e duração em segundos.
+- Salvamento: `biblioteca_salvar` valida todos os registros antes de abrir o arquivo para escrita, percorre a LSE utilizando `lse_percorrer` e grava os dados com `fprintf`.
+- Callback de escrita: como o callback recebe somente a carga, foi utilizado um contexto privado temporário contendo o ponteiro do arquivo e um indicador de erro.
+- Carregamento: `biblioteca_carregar` lê o arquivo, valida os campos, converte os números com `strtol`, cria as músicas com `musica_criar` e insere os registros no final da lista.
+- Preservação dos dados: a ordem original e as músicas duplicadas são mantidas. São aceitos arquivos com LF, CRLF e última linha sem quebra.
+- Tratamento de erros: registros inválidos, falhas de leitura, fechamento ou inserção provocam a destruição da lista parcial e a liberação das músicas já alocadas.
+- Propriedade: a biblioteca reconstruída passa a ser proprietária das músicas. O módulo de persistência não modifica a biblioteca original durante o salvamento.
+- Limites: fila, histórico e música atual continuam temporários e não são persistidos.
+- Complexidade: salvamento O(n), carregamento O(n) e destruição da lista parcial O(n), considerando n músicas e campos de tamanho limitado. A memória auxiliar é O(1), além da memória ocupada pela lista reconstruída.
+- Limitações: a solução utiliza contexto estático e é sequencial, não reentrante e não thread-safe.
