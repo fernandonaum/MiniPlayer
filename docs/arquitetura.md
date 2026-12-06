@@ -73,3 +73,30 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Invariantes: lista vazia possui `inicio` e `fim` iguais a NULL; lista com um elemento possui `inicio == fim`; em listas não vazias, `fim->prox == NULL`.
 - Complexidade: `lse_inserir_fim` passou de O(n) para O(1). Consequentemente, `fila_enfileirar` também passou de O(n) para O(1). As operações de busca e inserção ordenada continuam O(n) no pior caso.
 - Gerenciamento de memória: a fila libera seus nós e sua estrutura, enquanto as cargas são liberadas somente quando um callback é fornecido.
+
+## M09
+- Representação interna: o TAD `t_player` passou a manter uma fila de reprodução (`t_fila *fila`), além da música atual e das pilhas de histórico e avanço. A fila permanece privada em `src/player.c`.
+- Composição: o player utiliza exclusivamente as interfaces públicas de `pilha.h` e `fila.h`, sem acessar suas representações internas ou os nós da LSE.
+- Enfileiramento: `player_enfileirar` adiciona uma referência de música ao final da fila, mantendo a política FIFO e permitindo duplicatas, sem alterar a música atual ou as pilhas.
+- Consulta: `player_proxima` utiliza `fila_frente` para consultar a próxima música sem removê-la da fila.
+- Reprodução da fila: `player_proximo` consulta a primeira música da fila, utiliza `player_reproduzir` para realizar a reprodução e, somente após o sucesso, remove a entrada com `fila_desenfileirar`.
+- Independência: as operações `player_anterior`, `player_avancar` e `player_reproduzir` não consomem elementos da fila de reprodução. A fila e as pilhas possuem responsabilidades distintas.
+- Referências duplicadas: quando a próxima música da fila já é a música atual, apenas uma entrada da fila é consumida, sem modificar as pilhas de histórico e avanço.
+- Tratamento de falhas: a música é retirada da fila somente após o sucesso da reprodução, preservando a fila e o estado anterior em caso de falha de alocação. Na criação do player, caso alguma estrutura não seja alocada, os recursos já alocados são liberados.
+- Gerenciamento de memória: o player não é proprietário das músicas. A destruição libera as duas pilhas, a fila e a estrutura do controlador, sem liberar as músicas pertencentes à biblioteca.
+- Complexidade: `player_enfileirar` e `player_proxima` possuem custo O(1). `player_proximo` possui custo O(k+1), sendo k o número de elementos da pilha de avanço a serem removidos. As operações anterior e avançar permanecem O(1). A destruição possui custo O(h+a+q+1), sendo h o tamanho do histórico, a o tamanho do avanço e q o tamanho da fila.
+
+### Simulação das operações
+
+Histórico e avanço: base → topo; fila: frente → fim.
+
+| Ação | Histórico | Atual | Avanço | Fila |
+|---|---|---|---|---|
+| Reproduzir A | — | A | — | — |
+| Enfileirar B, C | — | A | — | B, C |
+| Próximo | A | B | — | C |
+| Anterior | — | A | B | C |
+| Próximo | A | C | — | — |
+| Avançar | A | C | — | — |
+
+A última operação falha sem alterar o estado do player, pois a pilha de avanço foi esvaziada ao reproduzir a música C. A simulação representa o comportamento esperado da integração entre a fila de reprodução e as pilhas de navegação.

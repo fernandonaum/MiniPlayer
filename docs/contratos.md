@@ -291,3 +291,57 @@ Para **cada função**, preencher:
 - Complexidade: `lse_inserir_fim` passou de O(n) para O(1), e `fila_enfileirar` também passou de O(n) para O(1).
 - Testes associados: `missoes/M08/test_m08.c` (`lista_mista`).
 
+## M09
+
+### player_criar (atualização)
+- Nome e assinatura: `t_player *player_criar(void)`
+- Pré-condições: nenhuma.
+- Pós-condições: cria um player com música atual igual a NULL, duas pilhas vazias e uma fila de reprodução vazia.
+- Valor de retorno em sucesso/falha: ponteiro para o player; NULL em falha de alocação.
+- Quem aloca/libera a memória: aloca o controlador, as duas pilhas e a fila. Em caso de falha, libera todos os recursos já alocados.
+- Invariantes preservadas: player inicialmente vazio, com estruturas independentes.
+- Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
+
+### player_enfileirar
+- Nome e assinatura: `int player_enfileirar(t_player *p, t_musica *m)`
+- Pré-condições: player válido e música diferente de NULL.
+- Pós-condições: adiciona uma referência de música ao final da fila de reprodução, permitindo duplicatas.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se o player ou a música forem inválidos ou ocorrer falha de alocação.
+- Quem aloca/libera a memória: a LSE interna da fila aloca o nó; a música continua pertencendo à biblioteca.
+- Invariantes preservadas: mantém a ordem FIFO, não armazena NULL e não modifica a música atual nem as pilhas.
+- Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
+
+### player_proxima
+- Nome e assinatura: `t_musica *player_proxima(const t_player *p)`
+- Pré-condições: player válido ou NULL.
+- Pós-condições: consulta a referência da primeira música da fila sem removê-la.
+- Valor de retorno em sucesso/falha: referência da próxima música; NULL se a fila estiver vazia ou o player for inválido.
+- Quem aloca/libera a memória: ninguém.
+- Invariantes preservadas: não modifica a fila, a música atual ou as pilhas.
+- Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
+
+### player_proximo
+- Nome e assinatura: `int player_proximo(t_player *p)`
+- Pré-condições: player válido e fila de reprodução não vazia para realizar a operação.
+- Pós-condições: reproduz a primeira música da fila e remove exatamente uma entrada após o sucesso da reprodução. Caso a música seja diferente da atual, atualiza o histórico e limpa o avanço. Caso seja a mesma, apenas consome uma entrada da fila.
+- Valor de retorno em sucesso/falha: 1 em sucesso; 0 se o player for inválido, a fila estiver vazia ou a reprodução falhar.
+- Quem aloca/libera a memória: a pilha pode alocar um nó para o histórico; os nós do avanço são liberados quando necessário e o primeiro nó da fila é liberado após o sucesso. As músicas não são liberadas.
+- Invariantes preservadas: mantém a ordem FIFO, não empilha NULL e preserva a fila e o estado anterior em caso de falha de reprodução.
+- Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
+
+### player_destruir (atualização)
+- Nome e assinatura: `void player_destruir(t_player *p)`
+- Pré-condições: player válido ou NULL.
+- Pós-condições: libera as duas pilhas, a fila de reprodução e o controlador, sem destruir as músicas.
+- Valor de retorno em sucesso/falha: não retorna valor.
+- Quem aloca/libera a memória: libera o controlador e todas as suas estruturas internas; as músicas permanecem com o proprietário.
+- Invariantes preservadas: não se aplica após a destruição.
+- Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
+
+### Independência entre fila e pilhas
+- `player_reproduzir`: mantém o contrato da M07 e não consome elementos da fila de reprodução.
+- `player_anterior`: navega pelo histórico sem modificar a fila.
+- `player_avancar`: navega pela pilha de avanço sem modificar a fila.
+- Propriedade das músicas: a biblioteca permanece proprietária das músicas, enquanto o player armazena apenas referências emprestadas.
+- Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
+

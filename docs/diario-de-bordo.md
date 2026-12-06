@@ -74,3 +74,14 @@
 - Teste geral: `make test`. Resultado: `test_musica: OK`, `test_lse: OK`, `test_pilha: OK` e `test_fila: OK`.
 - Complexidade: `lse_inserir_fim` e `fila_enfileirar` passaram de O(n) para O(1). As demais complexidades foram preservadas.
 - Próxima ação: integrar a Fila ao controlador Player na M09.
+
+## Missão M09
+- Integrantes e papéis: Fernando Naum: relatório dos resultados; Eduardo Guimarães: implementação e testes.
+- Objetivo: integrar o TAD Fila ao controlador Player, permitindo o enfileiramento e a reprodução de músicas, preservando a independência entre a fila de reprodução e as pilhas de histórico e avanço.
+- O que implementamos: `player_enfileirar`, `player_proxima` e `player_proximo`, além da atualização das funções `player_criar` e `player_destruir`.
+- Decisão técnica e justificativa: utilizar composição, adicionando o campo privado `t_fila *fila` à estrutura do player. Reutilizamos as funções públicas do TAD Fila e a função `player_reproduzir`, implementada na M07. A música é retirada da fila somente após o sucesso da reprodução, evitando a perda de referências em caso de falha de alocação.
+- Problemas encontrados e soluções: (1) a implementação de `player_proxima` apresentava incompatibilidade com a assinatura declarada em `player.h`; corrigimos adicionando o qualificador `const` ao parâmetro. (2) o Makefile incremental da M07 não incluía as dependências do TAD Fila; acrescentamos `src/fila.c` e `include/fila.h`, permitindo a execução dos testes de regressão.
+- Evidências de testes: comando `make test_missoes`, com resultado `M09: testes aprovados`. Os testes das missões M02 a M08 também passaram, sem avisos nas novas compilações. Foram verificados os cenários de integração da fila com o player, ordem FIFO, duplicatas, fila vazia e independência entre as operações de navegação. A execução foi interrompida na M10, pois o módulo de persistência ainda não foi implementado.
+- Tratamento de falhas: analisamos a preservação da fila e do estado do player em caso de falha de alocação. A análise foi realizada por inspeção do código, sem simulação experimental dessas falhas.
+- Complexidade: `player_enfileirar` e `player_proxima` possuem custo O(1). A função `player_proximo` possui custo O(k+1), sendo k a quantidade de elementos removidos da pilha de avanço.
+- Próxima ação: realizar a demonstração com referências de músicas obtidas da biblioteca, finalizar a documentação da M09 e iniciar a implementação do módulo de persistência na M10.

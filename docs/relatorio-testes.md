@@ -48,6 +48,16 @@
 | T44 | M08 | Argumentos inválidos | Utilizar fila NULL | Retornos conforme contrato | Teste passou | Aprovado |
 | T45 | M08 | LSE com ponteiro fim | Inserções e remoções em diferentes posições | Verificar o funcionamento da lista após inserções e remoções, incluindo lista vazia e elemento único | Teste passou | Aprovado |
 | T46 | M08 | lse_inserir_fim | Análise da implementação | Inserção no final com complexidade O(1) | Código utiliza diretamente o ponteiro `fim`, sem percorrer a lista | Verificado |
+| T47 | M09 | player_enfileirar | Enfileirar músicas | Inserir no final da fila sem alterar a música atual | Teste passou | Aprovado |
+| T48 | M09 | player_proxima | Consultar a próxima música | Retornar a primeira música da fila sem removê-la | Teste passou | Aprovado |
+| T49 | M09 | player_proximo | Reproduzir músicas da fila | Reproduzir e remover elementos na ordem FIFO | Teste passou | Aprovado |
+| T50 | M09 | Fila vazia | Consultar e reproduzir a próxima música | Retornar NULL e 0, respectivamente | Teste passou | Aprovado |
+| T51 | M09 | Referências duplicadas | Enfileirar a mesma música mais de uma vez | Permitir duplicatas sem alterar indevidamente o histórico | Teste passou | Aprovado |
+| T52 | M09 | Independência entre fila e pilhas | Navegar entre músicas e realizar reprodução direta | Manter os elementos da fila | Teste passou | Aprovado |
+| T53 | M09 | Limpeza do avanço | Reproduzir uma música diferente da atual pela fila | Limpar a pilha de avanço | Teste passou | Aprovado |
+| T54 | M09 | Argumentos inválidos | Utilizar player NULL ou música NULL | Retornos conforme contrato | Teste passou | Aprovado |
+| T55 | M09 | Players independentes | Utilizar dois players com filas distintas | Manter filas independentes | Teste passou | Aprovado |
+| T56 | M09 | player_destruir | Destruir player com referências de músicas | Liberar estruturas sem destruir as músicas | Teste passou | Aprovado |
 
 
 
@@ -83,15 +93,25 @@
 - Propriedade das cargas na Pilha: a carga desempilhada volta ao chamador sem ser liberada; na destruição, o callback libera somente as cargas restantes.
 - Argumentos inválidos na Pilha: verificados com pilha NULL.
 - Falha de alocação em `pilha_criar`: tratada (libera a pilha se a lista falhar), mas não simulada.
+- Fila de reprodução vazia: verificada na M09.
+- Argumentos inválidos no Player: verificados na M09, incluindo player NULL e música NULL.
+- Referências duplicadas na fila de reprodução: verificadas na M09.
+- Primeira reprodução pela fila: verificada na M09, sem empilhar NULL no histórico.
+- Consulta sem remoção: verificada na M09.
+- Independência entre fila e pilhas: verificada na M09.
+- Limpeza da pilha de avanço: verificada na M09.
+- Players com filas independentes: verificados na M09.
+- Propriedade das músicas: verificado na M09 que as músicas permanecem válidas após a destruição do Player.
+- Falha de alocação no Player: tratada na implementação, mas não simulada.
 
 
 ## Memória
 
-
-Nas missões M01 a M08, foram realizados testes de criação, destruição, inserção, remoção, navegação e tratamento de argumentos inválidos.
+Nas missões M01 a M09, foram realizados testes de criação, destruição, inserção, remoção, navegação e tratamento de argumentos inválidos.
 
 A responsabilidade pela liberação das cargas foi mantida conforme os contratos de cada TAD. Na M06 e na M07, as estruturas Pilha e Player liberam seus próprios nós e estruturas, sem destruir as músicas armazenadas. Na M08, a Fila permite liberar as cargas restantes por meio de callback, enquanto elementos removidos são retornados ao chamador sem serem destruídos.
 
+Na M09, o Player passou a liberar também a fila de reprodução, sem destruir as músicas armazenadas. A remoção da próxima música ocorre somente após o sucesso da reprodução, preservando a fila em caso de falha de alocação.
 
 ### Comandos executados
 
@@ -103,7 +123,9 @@ make -f missoes/M05/Makefile.incremental test_m05
 make -f missoes/M06/Makefile.incremental test_m06
 make -f missoes/M07/Makefile.incremental test_m07
 make -f missoes/M08/Makefile.incremental test_m08
+make -f missoes/M09/Makefile.incremental test_m09
 make test
+make test_missoes
 ```
 
 ### M02
@@ -141,18 +163,27 @@ make test
 - Resultado obtido: `M08: testes aprovados`.
 - Status: APROVADO.
 
+### M09
+- Comando executado: `make test_missoes`
+- Resultado obtido: `M09: testes aprovados.`
+- Status: APROVADO.
+
+
 ### Testes de regressão
 - As missões M02, M03, M04, M05, M06, M07 e M08 foram executadas individualmente e passaram.
 - O comando `make test` foi executado com sucesso.
 - Resultados: `test_musica: OK`, `test_lse: OK`, `test_pilha: OK` e `test_fila: OK`.
-
+- O comando `make test_missoes` confirmou a aprovação das missões M02 a M09.
+- A execução foi interrompida na M10 devido à ausência do arquivo `src/persistencia.c`, pertencente à próxima missão.
 
 ### Conclusão geral
 
-As implementações das missões M01 a M08 foram verificadas por meio dos respectivos testes incrementais.
+As implementações das missões M01 a M09 foram verificadas por meio dos respectivos testes incrementais.
 
 Os testes confirmaram o funcionamento das operações de criação e destruição de músicas, das funcionalidades da Lista Simplesmente Encadeada, da Pilha, da navegação entre músicas no Player e da Fila.
 
 A otimização da LSE também foi validada, garantindo a inserção no final em O(1) por meio do ponteiro `fim`.
 
-As missões M02, M03, M04, M05, M06, M07 e M08 foram aprovadas em suas execuções individuais. O teste geral `make test` também foi executado com sucesso.
+Na M09, foi validada a integração da fila de reprodução ao Player, preservando a ordem FIFO, a independência entre a fila e as pilhas e a propriedade das músicas.
+
+As missões M02 a M09 foram aprovadas na execução do comando `make test_missoes`, sem regressões nas funcionalidades anteriores.
