@@ -1,7 +1,6 @@
 # Diário de bordo
 
 ## Missão M01
-
 - Integrantes: Fernando Naum e Eduardo Guimarães.
 - Objetivo: implementar as funções de criação e destruição de músicas.
 - O que implementamos: `musica_criar` e `musica_destruir`.
@@ -10,7 +9,7 @@
 - Resultado: todos os testes executados passaram.
 - Próxima ação: iniciar a implementação dos contratos da Lista Simplesmente Encadeada na M02.
 
-## Missão M02 — 13/11
+## Missão M02
 - Integrantes e papéis: Fernando Naum: implementação e testes; Eduardo Guimarães: relatório dos resultados.
 - Objetivo: instalar o pacote incremental da M02 sem sobrescrever arquivos existentes e implementar os contratos iniciais da LSE.
 - O que implementamos: `lse_criar`, `lse_tamanho`, `lse_primeiro` e `lse_destruir`.
@@ -85,3 +84,18 @@
 - Tratamento de falhas: analisamos a preservação da fila e do estado do player em caso de falha de alocação. A análise foi realizada por inspeção do código, sem simulação experimental dessas falhas.
 - Complexidade: `player_enfileirar` e `player_proxima` possuem custo O(1). A função `player_proximo` possui custo O(k+1), sendo k a quantidade de elementos removidos da pilha de avanço.
 - Próxima ação: realizar a demonstração com referências de músicas obtidas da biblioteca, finalizar a documentação da M09 e iniciar a implementação do módulo de persistência na M10.
+## Missão M10 
+- Integrantes e papéis: Fernando Naum: implementação, testes e documentação.
+- Objetivo: implementar a persistência da biblioteca de músicas, permitindo salvar os dados em arquivo textual e recuperá-los em outra execução do programa.
+- O que implementamos: criação de `include/persistencia.h` e `src/persistencia.c`, com as funções `biblioteca_salvar` e `biblioteca_carregar`.
+- Decisão técnica e justificativa: utilizar um arquivo textual com os campos ID, título, artista e duração, separados por ponto e vírgula. A LSE permanece genérica e o módulo de persistência utiliza sua interface pública, sem acessar os nós internos. O percurso é realizado por callbacks.
+- Salvamento: os registros são validados antes da abertura do arquivo. Depois, as músicas são gravadas com `fprintf`, verificando os erros de escrita e fechamento.
+- Carregamento: a leitura utiliza `fgetc` para detectar linhas longas e caracteres NUL. Os campos são separados e validados, os números são convertidos com `strtol` e as músicas são reconstruídas com `musica_criar`. A inserção no final preserva a ordem original.
+- Tratamento de erros: em caso de registro inválido, falha de leitura ou inserção, a lista parcial é destruída e as músicas alocadas são liberadas. O arquivo é fechado nos caminhos aplicáveis.
+- Gerenciamento de memória: a biblioteca carregada passa a ser proprietária das músicas reconstruídas. Em caso de falha, a lista parcial e as músicas alocadas são liberadas. No salvamento, a biblioteca original permanece inalterada.
+- Evidências de testes: `make test_m10`. Resultado: `M10: testes passaram`.
+- Teste adicional: criado `tests/test_persistencia_extra.c`, verificando ID mínimo de int, duração máxima de int e campos textuais com 79 caracteres. Resultado: teste adicional aprovado.
+- Demonstração prática: foram criados `tests/demo_salvar.c` e `tests/demo_carregar.c`. Na primeira execução, três músicas foram salvas em `data/biblioteca.txt`. Na segunda execução, a biblioteca foi recuperada com as três músicas, preservando ordem e campos.
+- Complexidade: salvamento O(n), carregamento O(n) e destruição da lista parcial O(n), considerando campos de tamanho limitado. Memória auxiliar O(1), além da lista reconstruída.
+- Limitação técnica: o contexto utilizado pelos callbacks é estático, tornando a implementação sequencial, não reentrante e não thread-safe.
+

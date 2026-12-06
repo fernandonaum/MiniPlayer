@@ -345,3 +345,43 @@ Para **cada função**, preencher:
 - Propriedade das músicas: a biblioteca permanece proprietária das músicas, enquanto o player armazena apenas referências emprestadas.
 - Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
 
+
+ 
+## M10 — Persistência da biblioteca
+
+### biblioteca_salvar
+
+- Nome e assinatura: `int biblioteca_salvar(const t_lse *biblioteca, const char *caminho)`
+- Pré-condições: biblioteca e caminho diferentes de NULL; caminho não vazio; músicas com referências válidas e campos textuais válidos.
+- Pós-condições: grava todas as músicas no arquivo, preservando a ordem e as duplicatas. A biblioteca original não é modificada.
+- Valor de retorno em sucesso/falha: 1 se todas as escritas e o fechamento forem bem-sucedidos; 0 em caso de argumentos inválidos, registros inválidos, falha de abertura, escrita ou fechamento.
+- Quem aloca/libera a memória: não aloca nem libera músicas ou nós. O arquivo é aberto e fechado pela própria função.
+- Invariantes preservadas: a lista original e suas cargas permanecem inalteradas.
+- Testes associados: `missoes/M10/test_m10.c` e `tests/test_persistencia_extra.c`.
+
+### biblioteca_carregar
+
+- Nome e assinatura: `t_lse *biblioteca_carregar(const char *caminho)`
+- Pré-condições: caminho diferente de NULL e não vazio; arquivo em formato textual M10.
+- Pós-condições: reconstrói uma nova LSE com as músicas do arquivo, preservando ordem e duplicatas. Aceita arquivo vazio, LF, CRLF e última linha sem quebra.
+- Valor de retorno em sucesso/falha: ponteiro para a nova biblioteca em sucesso; NULL em caso de arquivo inexistente, registro inválido, erro de leitura, fechamento ou alocação.
+- Quem aloca/libera a memória: a função cria a lista e as músicas. A lista retornada é proprietária das músicas e deve ser destruída com `lse_destruir(lista, musica_destruir)`.
+- Invariantes preservadas: a lista reconstruída mantém o tamanho, o encadeamento e a ordem dos registros.
+- Testes associados: `missoes/M10/test_m10.c` e `tests/test_persistencia_extra.c`.
+
+### Formato textual M10
+
+- Estrutura: `ID;título;artista;duração`.
+- Separador: ponto e vírgula (`;`).
+- Campos textuais: de 1 a 79 bytes, sem delimitadores, CR, LF ou NUL.
+- Campos numéricos: inteiros decimais dentro do intervalo de `int`; duração não negativa.
+- Arquivo vazio: representa uma biblioteca vazia.
+- Validação: rejeitar campos ausentes, extras, vazios, números inválidos, linhas longas e NUL embutido.
+
+### Propriedade e gerenciamento de memória
+
+- A biblioteca carregada é proprietária das músicas reconstruídas.
+- Se uma inserção falhar, a música ainda não inserida deve ser destruída.
+- Se ocorrer qualquer erro durante o carregamento, o arquivo deve ser fechado e a lista parcial destruída com `lse_destruir(biblioteca, musica_destruir)`.
+- A biblioteca original não é modificada durante o salvamento. O carregamento cria uma nova biblioteca independente.
+- A fila, o histórico e a música atual não fazem parte da persistência M10.
