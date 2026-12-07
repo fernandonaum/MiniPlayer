@@ -6,8 +6,8 @@ typedef struct lse t_lse;
 typedef void (*t_lse_visitar)(void *carga);
 
 void lse_percorrer(const t_lse *lista, t_lse_visitar cb_visitar);
-typedef void(*t_lse_destruir_carga)(void*carga);
-typedef int(*t_lse_comparador)(void* chave, void* carga);
+//typedef void(*t_lse_destruir_carga)(void*carga);//
+//typedef int(*t_lse_comparador)(void* chave, void* carga);//
 typedef int (*t_comparador)(const void *carga, const void *chave);
 t_lse *lse_criar(void);
 int lse_tamanho(const t_lse *lista);

@@ -6,3 +6,11 @@ build/test_m09_incremental: missoes/M09/test_m09.c src/player.c src/pilha.c src/
 	$(CC) $(M09_CFLAGS) $(CFLAGS) $(filter %.c,$^) $(LDFLAGS) -o $@
 test_m09: build/test_m09_incremental
 	./build/test_m09_incremental
+.PHONY: demo_m09
+
+build/demo_m09: missoes/M09/demo_m09.c src/player.c src/pilha.c src/fila.c src/lse.c src/musica.c
+	@mkdir -p build
+	$(CC) $(M09_CFLAGS) $(CFLAGS) $(filter %.c,$^) $(LDFLAGS) -o $@
+
+demo_m09: build/demo_m09
+	./build/demo_m09

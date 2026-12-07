@@ -83,7 +83,8 @@
 - Evidências de testes: comando `make test_missoes`, com resultado `M09: testes aprovados`. Os testes das missões M02 a M08 também passaram, sem avisos nas novas compilações. Foram verificados os cenários de integração da fila com o player, ordem FIFO, duplicatas, fila vazia e independência entre as operações de navegação. A execução foi interrompida na M10, pois o módulo de persistência ainda não foi implementado.
 - Tratamento de falhas: analisamos a preservação da fila e do estado do player em caso de falha de alocação. A análise foi realizada por inspeção do código, sem simulação experimental dessas falhas.
 - Complexidade: `player_enfileirar` e `player_proxima` possuem custo O(1). A função `player_proximo` possui custo O(k+1), sendo k a quantidade de elementos removidos da pilha de avanço.
-- Próxima ação: realizar a demonstração com referências de músicas obtidas da biblioteca, finalizar a documentação da M09 e iniciar a implementação do módulo de persistência na M10.
+- Próxima ação: implementação do módulo de persistência na M10.
+
 ## Missão M10 
 - Integrantes e papéis: Fernando Naum: implementação, testes e documentação.
 - Objetivo: implementar a persistência da biblioteca de músicas, permitindo salvar os dados em arquivo textual e recuperá-los em outra execução do programa.
