@@ -109,4 +109,7 @@
 - Evidências de testes: `make test_missoes`, com aprovação das missões M02 a M11.
 - Teste com sanitizadores: `make test_m11_san`, com aprovação da integração e sem erros reportados pelo AddressSanitizer e UndefinedBehaviorSanitizer.
 - Teste manual: foi verificado que uma tentativa de carregar um arquivo inválido não substitui a biblioteca que já estava carregada na memória.
+- Problema encontrado e solução: inicialmente, o cadastro impedia músicas com IDs repetidos. Após revisar os enunciados M10 e M11, identificamos que a unicidade dos IDs não era exigida. Removemos essa restrição e implementamos a seleção por ID e número da ocorrência.
+- Decisão técnica: a ocorrência é contada conforme a ordem das músicas na biblioteca. Criamos a função auxiliar `selecionar_musica` para reutilizar a lógica nas operações de busca, reprodução e enfileiramento, sem modificar a interface da LSE.
+- Compatibilidade: a biblioteca continua preservando a ordem e as duplicatas durante a persistência.
 - Resultado: integração aprovada.

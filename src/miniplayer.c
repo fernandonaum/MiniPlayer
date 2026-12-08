@@ -75,12 +75,61 @@ static int ler_inteiro(char *mensagem, int *numero)
     return 1;
 }
 
+typedef struct {
+    int id;
+    int ocorrencia;
+    int encontrados;
+} t_chave_musica;
+
 static int comparar_id(const void *a, const void *b)
 {
     const t_musica *musica = a;
-    const int *id = b;
+    t_chave_musica *chave = (t_chave_musica *) b;
 
-    return musica->id - *id;
+    if (musica->id != chave->id) {
+        return 1;
+    }
+
+    chave->encontrados++;
+
+    if (chave->encontrados == chave->ocorrencia) {
+        return 0;
+    }
+
+    return 1;
+}
+
+static t_musica *selecionar_musica(t_lse *biblioteca)
+{
+    int id;
+    int ocorrencia;
+    t_chave_musica chave;
+    t_musica *musica;
+
+    if (!ler_inteiro("Digite o ID da musica: ", &id)) {
+        return NULL;
+    }
+
+    if (!ler_inteiro("Digite a ocorrencia desse ID: ", &ocorrencia)) {
+        return NULL;
+    }
+
+    if (ocorrencia <= 0) {
+        printf("Ocorrencia invalida.\n");
+        return NULL;
+    }
+
+    chave.id = id;
+    chave.ocorrencia = ocorrencia;
+    chave.encontrados = 0;
+
+    musica = lse_buscar(biblioteca, &chave, comparar_id);
+
+    if (musica == NULL) {
+        printf("Musica nao encontrada.\n");
+    }
+
+    return musica;
 }
 
 static void cadastrar_musica(t_lse *biblioteca){
@@ -90,15 +139,9 @@ static void cadastrar_musica(t_lse *biblioteca){
     int duracao;
     t_musica *musica;
 
-    if (!ler_inteiro("Digite o ID da música: ", &id) || id <= 0) {
-        printf("ID invalido.\n");
-        return;
-    }
-
-    if (lse_buscar(biblioteca, &id, comparar_id) != NULL) {
-        printf("Ja existe uma musica com esse ID.\n");
-        return;
-    }
+    if (!ler_inteiro("Digite o ID da música: ", &id)) {
+    return;
+}
 
     if (!ler_texto("Digite o titulo da musica: ", titulo, 80)) {
         return;
@@ -146,19 +189,13 @@ static void listar_musicas(t_lse *biblioteca){
     lse_percorrer(biblioteca, exibir_musica);
 }
 
-
 static void buscar_musica(t_lse *biblioteca)
 {
-    int id;
     t_musica *musica;
 
-    if (!ler_inteiro("Digite o ID da musica: ", &id)) {
-    return;
-}
-    musica = lse_buscar(biblioteca, &id, comparar_id);
+    musica = selecionar_musica(biblioteca);
 
     if (musica == NULL) {
-        printf("Musica nao achada.\n");
         return;
     }
 
@@ -166,20 +203,13 @@ static void buscar_musica(t_lse *biblioteca)
     exibir_musica(musica);
 }
 
-
 static void reproduzir_musica(t_miniplayer *miniplayer)
 {
-    int id;
     t_musica *musica;
 
-    if (!ler_inteiro("Digite o ID da musica: ", &id)) {
-    return;
-}
-
-    musica = lse_buscar(miniplayer->biblioteca, &id, comparar_id);
+    musica = selecionar_musica(miniplayer->biblioteca);
 
     if (musica == NULL) {
-        printf("Musica nao achada.\n");
         return;
     }
 
@@ -204,17 +234,11 @@ static void consultar_musica_atual(t_miniplayer *miniplayer){
 
 static void enfileirar_musica(t_miniplayer *miniplayer)
 {
-    int id;
     t_musica *musica;
 
-    if (!ler_inteiro("Digite o ID da musica: ", &id)) {
-    return;
-}
-
-    musica = lse_buscar(miniplayer->biblioteca, &id, comparar_id);
+    musica = selecionar_musica(miniplayer->biblioteca);
 
     if (musica == NULL) {
-        printf("Musica nao encontrada.\n");
         return;
     }
 

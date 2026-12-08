@@ -129,3 +129,8 @@ A última operação falha sem alterar o estado do player, pois a pilha de avan�
 - Persistência: foi verificado o salvamento e o carregamento da biblioteca, preservando a quantidade, a ordem e os dados das músicas.
 - Gerenciamento de memória: o teste verifica a destruição do Player e das bibliotecas sem liberar indevidamente referências compartilhadas.
 - Validação: o teste de integração foi executado junto às missões anteriores e também com AddressSanitizer e UndefinedBehaviorSanitizer.
+- Identificação de músicas: a aplicação permite IDs duplicados. Para distinguir músicas com o mesmo ID, utiliza a combinação de ID e número da ocorrência.
+- Ocorrência: representa a posição da música entre os registros que possuem aquele ID, respeitando a ordem da biblioteca.
+- Seleção: foi criada a função auxiliar `selecionar_musica`, reutilizada nas operações de busca, reprodução e enfileiramento.
+- Compatibilidade: a implementação utiliza a interface pública da LSE, sem modificar o TAD ou sua função `lse_buscar`.
+- Complexidade: a seleção percorre a biblioteca até encontrar a ocorrência solicitada, com custo O(n) no pior caso.

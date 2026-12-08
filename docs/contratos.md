@@ -393,3 +393,13 @@ Para **cada função**, preencher:
 - Gerenciamento de memória: o Player deve ser destruído antes da biblioteca, pois mantém referências às músicas pertencentes a ela.
 - Persistência: salvar e carregar a biblioteca deve reconstruir os registros preservando seus dados e sua ordem.
 - Testes associados: `missoes/M11/test_m11.c`.
+
+### Seleção de músicas por ID e ocorrência
+
+- Identificação: músicas podem possuir IDs iguais, pois a M10 não exige unicidade.
+- Entrada: o usuário informa o ID e o número da ocorrência desejada.
+- Ocorrência: começa em 1 e segue a ordem das músicas na biblioteca que possuem o ID informado.
+- Pós-condições: retorna a referência da música correspondente sem modificar a biblioteca.
+- Valor de retorno: ponteiro para a música encontrada ou NULL quando a ocorrência não existir ou a entrada for inválida.
+- Gerenciamento de memória: não aloca nem libera músicas; retorna uma referência pertencente à biblioteca.
+- Operações associadas: busca, reprodução e enfileiramento.
