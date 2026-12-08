@@ -121,3 +121,11 @@ A última operação falha sem alterar o estado do player, pois a pilha de avan�
 - Limites: fila, histórico e música atual continuam temporários e não são persistidos.
 - Complexidade: salvamento O(n), carregamento O(n) e destruição da lista parcial O(n), considerando n músicas e campos de tamanho limitado. A memória auxiliar é O(1), além da memória ocupada pela lista reconstruída.
 - Limitações: a solução utiliza contexto estático e é sequencial, não reentrante e não thread-safe.
+
+## M11 — Integração e validação final
+
+- Integração: foi criado um teste próprio para verificar o funcionamento conjunto da biblioteca, do Player, das pilhas, da fila e da persistência.
+- Navegação: foram testadas as operações de reprodução, histórico, avanço e reprodução pela fila.
+- Persistência: foi verificado o salvamento e o carregamento da biblioteca, preservando a quantidade, a ordem e os dados das músicas.
+- Gerenciamento de memória: o teste verifica a destruição do Player e das bibliotecas sem liberar indevidamente referências compartilhadas.
+- Validação: o teste de integração foi executado junto às missões anteriores e também com AddressSanitizer e UndefinedBehaviorSanitizer.

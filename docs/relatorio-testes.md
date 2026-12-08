@@ -68,6 +68,22 @@
 | T62 | M10 | Conversão numérica | ID mínimo e duração máxima do tipo int | Converter os valores sem perda | Teste adicional passou | Aprovado |
 | T63 | M10 | Limites dos textos | Título e artista com 79 caracteres | Salvar e recuperar os campos corretamente | Teste adicional passou | Aprovado |
 | T64 | M10 | Demonstração prática | Salvar em uma execução e carregar em outra | Recuperar as três músicas salvas | Demonstração concluída com sucesso | Aprovado |
+| T65 | M11 | `player_criar` | Criar player sem músicas | Retornar player válido, sem música atual e sem próxima música | Teste de integração passou | Aprovado |
+| T66 | M11 | `player_reproduzir` | Reproduzir a primeira música | Definir a música atual corretamente | Teste de integração passou | Aprovado |
+| T67 | M11 | `player_enfileirar` | Enfileirar duas músicas | Inserir as músicas na fila, preservando a ordem | Teste de integração passou | Aprovado |
+| T68 | M11 | `player_proxima` | Consultar a próxima música | Retornar a primeira música da fila sem removê-la | Teste de integração passou | Aprovado |
+| T69 | M11 | `player_proximo` | Reproduzir a próxima música da fila | Atualizar a música atual e consumir a primeira entrada da fila | Teste de integração passou | Aprovado |
+| T70 | M11 | `player_anterior` | Voltar à música anterior | Recuperar a música armazenada no histórico | Teste de integração passou | Aprovado |
+| T71 | M11 | `player_avancar` | Avançar na navegação | Recuperar a música armazenada na pilha de avanço | Teste de integração passou | Aprovado |
+| T72 | M11 | Navegação do Player | Alternar entre anterior, próximo e avanço | Manter o estado de navegação conforme as operações realizadas | Teste de integração passou | Aprovado |
+| T73 | M11 | Fila de reprodução | Consultar e consumir músicas da fila | Preservar a ordem FIFO e atualizar a fila corretamente | Teste de integração passou | Aprovado |
+| T74 | M11 | Player sem músicas | Consultar próxima música, voltar e avançar | Retornar os valores previstos para um player vazio | Teste de integração passou | Aprovado |
+| T75 | M11 | Persistência | Salvar biblioteca com três músicas | Gravar os registros no arquivo | Teste de integração passou | Aprovado |
+| T76 | M11 | Persistência | Carregar biblioteca salva | Reconstruir a lista com as três músicas | Teste de integração passou | Aprovado |
+| T77 | M11 | Integridade dos dados | Comparar músicas antes e depois do carregamento | Preservar IDs, títulos, artistas, durações e ordem | Teste de integração passou | Aprovado |
+| T78 | M11 | Player e memória | Destruir player e biblioteca | Liberar as estruturas sem erros de memória | Teste de integração passou | Aprovado |
+| T79 | M11 | Sanitizadores | Executar teste com AddressSanitizer e UndefinedBehaviorSanitizer | Verificar erros de memória e comportamento indefinido | Teste executado sem diagnósticos dos sanitizadores | Aprovado |
+| T80 | M11 | Persistência e aplicação | Tentar carregar arquivo inválido durante a execução | Rejeitar o arquivo sem substituir a biblioteca que já está na memória | Música de ID 99 permaneceu disponível após a falha de carregamento | Aprovado |
 
 ## 2. Casos-limite
 
@@ -121,18 +137,31 @@
 - Último registro sem quebra de linha: verificado na M10.
 - Falha durante o carregamento: verificada a liberação da lista parcial na M10.
 - Registro inválido no salvamento: verificado que o arquivo existente não é truncado na M10.
+- Player recém-criado: verificado na M11, sem música atual e sem próxima música.
+- Fila de reprodução com duas músicas: verificada na M11, preservando a ordem de reprodução.
+- Consulta da próxima música sem remoção: verificada na M11.
+- Navegação entre histórico e avanço: verificada na M11 por meio da alternância entre `player_anterior`, `player_avancar` e `player_proximo`.
+- Tentativa de avançar sem músicas disponíveis na pilha de avanço: verificada na M11, retornando 0.
+- Tentativa de reproduzir a próxima música com a fila vazia: verificada na M11, retornando 0.
+- Consulta da próxima música com a fila vazia: verificada na M11, retornando NULL.
+- Persistência de biblioteca com três músicas: verificada na M11.
+- Preservação da ordem e dos campos das músicas após carregar a biblioteca: verificada na M11.
+- Carregamento de arquivo inválido durante a execução: verificado na aplicação, mantendo a biblioteca que já estava na memória.
+- Integridade de memória: verificada na M11 com AddressSanitizer e UndefinedBehaviorSanitizer, sem diagnósticos.
 
 ## 3. Gerenciamento de memória
 
 ## Memória
 
-Nas missões M01 a M10, foram realizados testes relacionados à criação, destruição, inserção, remoção, navegação, persistência e tratamento de argumentos inválidos.
+Nas missões M01 a M11, foram realizados testes relacionados à criação, destruição, inserção, remoção, navegação, persistência, integração dos módulos e tratamento de argumentos inválidos.
 
 A responsabilidade pela liberação das cargas foi mantida conforme os contratos de cada TAD. Na M06 e na M07, as estruturas Pilha e Player liberam seus próprios nós e estruturas, sem destruir as músicas armazenadas. Na M08, a Fila permite que a carga removida seja retornada ao chamador, sem liberá-la automaticamente. As cargas restantes podem ser liberadas pelo callback de destruição.
 
 Na M09, o Player passou a liberar também a fila de reprodução, sem destruir as músicas armazenadas. A remoção da próxima música ocorre somente após o sucesso da reprodução, preservando a fila em caso de falha de alocação.
 
 Na M10, o módulo de persistência cria novas músicas durante o carregamento do arquivo. Quando ocorre algum erro, a lista parcialmente construída é destruída e as músicas já alocadas são liberadas. Após um carregamento bem-sucedido, a lista retornada pertence ao chamador, que deve liberá-la utilizando `musica_destruir`.
+
+Na M11, foi verificada a integração entre Player, Pilha, Fila, LSE, Música e Persistência. O Player libera suas próprias estruturas e nós, sem destruir as músicas, que continuam pertencendo à biblioteca. O teste também verifica a destruição das estruturas após o uso e a reconstrução da biblioteca a partir do arquivo salvo. A execução com AddressSanitizer e UndefinedBehaviorSanitizer foi concluída sem apresentar diagnósticos.
 
 ## 4. Comandos executados
 
@@ -148,6 +177,8 @@ make -f missoes/M09/Makefile.incremental test_m09
 make test
 make test_missoes
 make test_m10
+make test_missoes
+make test_m11_san
 ```
 
 ### M02
@@ -207,16 +238,41 @@ make test_m10
 - Demonstração prática: `tests/demo_salvar.c` salvou três músicas em `data/biblioteca.txt`; em uma execução separada, `tests/demo_carregar.c` recuperou as três músicas, mantendo a ordem e os campos.
 - Status: APROVADO.
 
+### M11
+
+- Comando executado: `make test_missoes`
+- Resultado obtido: `M11: integracao aprovada`.
+- Status: APROVADO.
+
+**Teste com sanitizadores:**
+
+- Comando executado: `make test_m11_san`
+- Sanitizadores utilizados: AddressSanitizer e UndefinedBehaviorSanitizer.
+- Resultado obtido: `M11: integracao aprovada`.
+- Resultado adicional: nenhum diagnóstico dos sanitizadores foi apresentado.
+- Status: APROVADO.
+
+**Teste manual de carregamento inválido:**
+
+- Foi inserida uma música de ID 99 na biblioteca durante a execução.
+- Foi realizada uma tentativa de carregar um arquivo inválido.
+- A aplicação apresentou a mensagem `Erro ao carregar biblioteca.`
+- A música de ID 99 continuou disponível ao listar a biblioteca.
+- Resultado: a biblioteca existente na memória foi preservada.
+- Status: APROVADO.
+
 ## 5. Testes de regressão
 
 - As missões M02, M03, M04, M05, M06, M07 e M08 foram executadas individualmente e passaram.
 - Os testes gerais executados pelo comando `make test` passaram, com os resultados `test_musica: OK`, `test_lse: OK`, `test_pilha: OK` e `test_fila: OK`.
-- O comando `make test_missoes` confirmou a aprovação das missões M02 a M09.
+- O comando `make test_missoes` confirmou a aprovação das missões M02 a M11.
 - A execução da M10 foi realizada separadamente pelo comando `make test_m10`, com resultado aprovado.
+- A M11 também foi executada com AddressSanitizer e UndefinedBehaviorSanitizer por meio do comando `make test_m11_san`, sem diagnósticos dos sanitizadores.
+- O teste manual de carregamento de arquivo inválido confirmou que a biblioteca existente na memória permanece preservada após uma tentativa de carregamento malsucedida.
 
 ## 6. Conclusão geral
 
-As missões M01 a M10 foram verificadas por meio de testes incrementais, contemplando as estruturas de dados, suas operações, a navegação entre músicas no Player e a persistência da biblioteca.
+As missões M01 a M11 foram verificadas por meio de testes incrementais, contemplando as estruturas de dados, suas operações, a navegação entre músicas no Player, a persistência da biblioteca e a integração dos módulos.
 
 Os testes confirmaram o funcionamento da criação e destruição de músicas, da Lista Simplesmente Encadeada (LSE), da Pilha, da Fila e da navegação entre músicas no Player. Também foi validada a otimização da LSE, com a utilização do ponteiro `fim` para realizar inserções no final em complexidade O(1).
 
@@ -224,4 +280,8 @@ Na M09, foi validada a integração da fila de reprodução ao Player, preservan
 
 Na M10, foi implementado o módulo de persistência, permitindo salvar a biblioteca em um arquivo textual e recuperá-la em uma execução posterior, preservando a ordem e os dados das músicas. Os testes oficiais, o teste adicional e a demonstração prática foram concluídos com sucesso.
 
-As missões M02 a M09 foram aprovadas na execução do comando `make test_missoes`, sem regressões nas funcionalidades anteriores. A M10 foi aprovada na execução do comando `make test_m10`.
+Na M11, foi realizado um teste de integração envolvendo os módulos de música, LSE, Player e persistência. Foram verificadas as operações de reprodução, fila, histórico, avanço, navegação e salvamento e carregamento da biblioteca. Também foi realizado um teste manual para confirmar que uma tentativa de carregar um arquivo inválido não substitui a biblioteca já existente na memória.
+
+As missões M02 a M11 foram aprovadas na execução do comando `make test_missoes`. A M11 também foi aprovada na execução com AddressSanitizer e UndefinedBehaviorSanitizer, sem diagnósticos apresentados.
+
+Dessa forma, os testes realizados confirmaram o funcionamento integrado dos módulos e a preservação das funcionalidades implementadas nas missões anteriores.

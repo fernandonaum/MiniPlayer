@@ -344,8 +344,6 @@ Para **cada função**, preencher:
 - `player_avancar`: navega pela pilha de avanço sem modificar a fila.
 - Propriedade das músicas: a biblioteca permanece proprietária das músicas, enquanto o player armazena apenas referências emprestadas.
 - Testes associados: `missoes/M09/test_m09.c` (`integracao` e `limites`).
-
-
  
 ## M10 — Persistência da biblioteca
 
@@ -385,3 +383,13 @@ Para **cada função**, preencher:
 - Se ocorrer qualquer erro durante o carregamento, o arquivo deve ser fechado e a lista parcial destruída com `lse_destruir(biblioteca, musica_destruir)`.
 - A biblioteca original não é modificada durante o salvamento. O carregamento cria uma nova biblioteca independente.
 - A fila, o histórico e a música atual não fazem parte da persistência M10.
+
+## M11 — Testes de integração
+
+### Integração entre Player e Biblioteca
+
+- Cenário: criar uma biblioteca com músicas, utilizar o Player e executar operações de navegação e reprodução pela fila.
+- Pós-condições: as operações devem preservar as referências às músicas e manter o comportamento esperado das estruturas.
+- Gerenciamento de memória: o Player deve ser destruído antes da biblioteca, pois mantém referências às músicas pertencentes a ela.
+- Persistência: salvar e carregar a biblioteca deve reconstruir os registros preservando seus dados e sua ordem.
+- Testes associados: `missoes/M11/test_m11.c`.

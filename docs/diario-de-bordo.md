@@ -100,3 +100,13 @@
 - Complexidade: salvamento O(n), carregamento O(n) e destruição da lista parcial O(n), considerando campos de tamanho limitado. Memória auxiliar O(1), além da lista reconstruída.
 - Limitação técnica: o contexto utilizado pelos callbacks é estático, tornando a implementação sequencial, não reentrante e não thread-safe.
 
+## Missão M11
+
+- Integrantes: Fernando Naum: relatório dos resultados; Eduardo Guimarães: implementação e testes.
+- Objetivo: validar a integração entre a biblioteca, o Player, as estruturas de Pilha e Fila e o módulo de persistência.
+- O que implementamos: criação de `missoes/M11/test_m11.c`, com testes de integração das operações do Player e da persistência da biblioteca.
+- Decisão técnica e justificativa: utilizar as interfaces públicas dos TADs, verificando o comportamento conjunto dos módulos sem acessar suas representações internas.
+- Evidências de testes: `make test_missoes`, com aprovação das missões M02 a M11.
+- Teste com sanitizadores: `make test_m11_san`, com aprovação da integração e sem erros reportados pelo AddressSanitizer e UndefinedBehaviorSanitizer.
+- Teste manual: foi verificado que uma tentativa de carregar um arquivo inválido não substitui a biblioteca que já estava carregada na memória.
+- Resultado: integração aprovada.
