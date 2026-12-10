@@ -99,38 +99,79 @@ static int comparar_id(const void *a, const void *b)
     return 1;
 }
 
+static t_musica *buscar_por_ocorrencia(t_lse *biblioteca, int id, int ocorrencia)
+{
+    t_chave_musica chave;
+
+    chave.id = id;
+    chave.ocorrencia = ocorrencia;
+    chave.encontrados = 0;
+
+    return lse_buscar(biblioteca, &chave, comparar_id);
+}
+
+static void exibir_musica(void *carga){
+    t_musica *musica = carga;
+    printf("ID: %d\n", musica->id);
+    printf("Titulo: %s\n", musica->titulo);
+    printf("Artista: %s\n", musica->artista);
+    printf("Duracao: %d\n", musica->duracao);
+}
+
 static t_musica *selecionar_musica(t_lse *biblioteca)
 {
     int id;
     int ocorrencia;
-    t_chave_musica chave;
+    int total = 0;
     t_musica *musica;
 
     if (!ler_inteiro("Digite o ID da musica: ", &id)) {
         return NULL;
     }
 
-    if (!ler_inteiro("Digite a ocorrencia desse ID: ", &ocorrencia)) {
+    printf("\nMusicas encontradas com ID %d:\n\n", id);
+
+    /* Exibe todas as musicas com o ID informado */
+    ocorrencia = 1;
+
+    musica = buscar_por_ocorrencia(biblioteca, id, ocorrencia);
+
+    while (musica != NULL) {
+        total++;
+
+        printf("Ocorrencia %d:\n", total);
+        exibir_musica(musica);
+        printf("-------------------------\n");
+
+        ocorrencia++;
+        musica = buscar_por_ocorrencia(biblioteca, id, ocorrencia);
+    }
+
+    if (total == 0) {
+        printf("Nenhuma musica encontrada com esse ID.\n");
         return NULL;
     }
 
-    if (ocorrencia <= 0) {
+    /* Se houver apenas uma musica, retorna automaticamente */
+    if (total == 1) {
+        return buscar_por_ocorrencia(biblioteca, id, 1);
+    }
+
+    /* Se houver duplicatas, solicita a ocorrencia */
+    printf("Foram encontradas %d musicas com esse ID.\n", total);
+
+    if (!ler_inteiro("Escolha a ocorrencia desejada: ", &ocorrencia)) {
+        return NULL;
+    }
+
+    if (ocorrencia < 1 || ocorrencia > total) {
         printf("Ocorrencia invalida.\n");
         return NULL;
     }
 
-    chave.id = id;
-    chave.ocorrencia = ocorrencia;
-    chave.encontrados = 0;
-
-    musica = lse_buscar(biblioteca, &chave, comparar_id);
-
-    if (musica == NULL) {
-        printf("Musica nao encontrada.\n");
-    }
-
-    return musica;
+    return buscar_por_ocorrencia(biblioteca, id, ocorrencia);
 }
+
 
 static void cadastrar_musica(t_lse *biblioteca){
     int id;
@@ -170,15 +211,6 @@ static void cadastrar_musica(t_lse *biblioteca){
     }
 
     printf("Musica cadastrada.\n");
-}
-
-
-static void exibir_musica(void *carga){
-    t_musica *musica = carga;
-    printf("ID: %d\n", musica->id);
-    printf("Titulo: %s\n", musica->titulo);
-    printf("Artista: %s\n", musica->artista);
-    printf("Duracao: %d\n", musica->duracao);
 }
 
 static void listar_musicas(t_lse *biblioteca){

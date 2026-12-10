@@ -20,3 +20,4 @@ void *lse_remover(t_lse *lista, const void *chave, t_comparador comparar);
 int lse_inserir_ordenado(t_lse *lista, void *carga, t_comparador comparar);
 void lse_destruir(t_lse *lista, void (*destruir_carga)(void *));
 #endif
+
